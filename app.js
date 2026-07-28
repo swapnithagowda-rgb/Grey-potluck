@@ -201,17 +201,19 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const gamePrizes = [
-        { title: "🎁 Free Dessert Voucher!", desc: "You won a complimentary Flan-tastic Ginnu or Arroz Con Leche!" },
-        { title: "🍹 Complimentary Welcome Drink Refill!", desc: "Enjoy a second round of Mango meets Mirchi on us!" },
-        { title: "🌮 Free Nacho Guac Portion!", desc: "Bonus side of crispy tortilla chips & fresh guacamole!" },
-        { title: "🎟️ VIP Cantina Boarding Upgrade!", desc: "Priority seating & chef's special table treat at venue!" },
-        { title: "🌶️ Mexican Spice Goodie Bag!", desc: "Exclusive spice blend sample to take home!" }
+        { title: "🎁 Free Dessert Voucher!", desc: "Lucky Winner #1: You won a complimentary Flan-tastic Ginnu or Arroz Con Leche!" },
+        { title: "🍹 Welcome Drink Refill!", desc: "Lucky Winner #2: Enjoy a second round of Mango meets Mirchi on us!" },
+        { title: "🌮 Free Nacho Guac Portion!", desc: "Lucky Winner #3: Bonus side of crispy tortilla chips & fresh guacamole!" },
+        { title: "🎟️ VIP Cantina Boarding Upgrade!", desc: "Lucky Winner #4: Priority seating & chef's special table treat at venue!" },
+        { title: "🌶️ Mexican Spice Goodie Bag!", desc: "Lucky Winner #5: Exclusive spice blend sample to take home!" }
     ];
 
     // State Variables
     let currentCategory = 'all';
     let currentDiet = 'all';
     let tray = [];
+    let claimedWinnersCount = parseInt(localStorage.getItem('cantina_winners_count') || '0', 10);
+    const MAX_LUCKY_WINNERS = 12;
 
     const UPI_ID = '8792404157@ybl';
 
@@ -251,7 +253,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
 
     // Game Simulator Modal Elements
-    const gameSection = document.getElementById('gameSection');
     const playGameSimBtn = document.getElementById('playGameSimBtn');
     const gameModalOverlay = document.getElementById('gameModalOverlay');
     const closeGameModalBtn = document.getElementById('closeGameModalBtn');
@@ -414,9 +415,13 @@ document.addEventListener('DOMContentLoaded', () => {
         progressStatusText.textContent = `₹${totalPrice} / ₹${goal}`;
 
         if (totalPrice >= goal) {
-            progressTip.innerHTML = '<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> Break My Heart Game Unlocked! Show pass at venue.</span>';
+            if (claimedWinnersCount < MAX_LUCKY_WINNERS) {
+                progressTip.innerHTML = `<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> You are Lucky Winner #${claimedWinnersCount + 1} of 12! Game Pass Unlocked!</span>`;
+            } else {
+                progressTip.innerHTML = '<span style="color: var(--gold-primary); font-weight: bold;"><i class="fa-solid fa-heart-crack"></i> 12 Lucky Winners Claimed! Better Luck Next Time!</span>';
+            }
         } else {
-            progressTip.textContent = `Add ₹${goal - totalPrice} more to unlock the surprise game experience!`;
+            progressTip.textContent = `Add ₹${goal - totalPrice} more to enter the 12 Lucky Winners game!`;
         }
 
         if (tray.length === 0) {
@@ -455,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
     trayOverlay.addEventListener('click', closeTrayDrawer);
 
     // ----------------------------------------------------------------------
-    // BREAK MY HEART MINI-GAME SIMULATOR LOGIC
+    // BREAK MY HEART MINI-GAME SIMULATOR (12 LUCKY WINNERS RULE)
     // ----------------------------------------------------------------------
     function renderInteractiveHearts() {
         heartsGrid.innerHTML = '';
@@ -465,7 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const heartBtn = document.createElement('button');
             heartBtn.className = 'glass-heart-btn';
             heartBtn.innerHTML = '<i class="fa-solid fa-heart"></i>';
-            heartBtn.setAttribute('title', 'Click to smash with mallet!');
+            heartBtn.setAttribute('title', 'Click to smash heart!');
 
             heartBtn.addEventListener('click', () => {
                 if (heartBtn.classList.contains('smashed')) return;
@@ -473,10 +478,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 heartBtn.classList.add('smashed');
                 heartBtn.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
 
-                const randomPrize = gamePrizes[Math.floor(Math.random() * gamePrizes.length)];
-                prizeTitle.textContent = randomPrize.title;
-                prizeDesc.textContent = randomPrize.desc;
+                if (claimedWinnersCount < MAX_LUCKY_WINNERS) {
+                    claimedWinnersCount++;
+                    localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
+
+                    const randomPrize = gamePrizes[Math.floor(Math.random() * gamePrizes.length)];
+                    prizeTitle.innerHTML = `<span style="color: var(--gold-primary);">Lucky Winner #${claimedWinnersCount} of 12! 🎉</span><br>${randomPrize.title}`;
+                    prizeDesc.textContent = randomPrize.desc;
+                } else {
+                    prizeTitle.innerHTML = '<span style="color: var(--mexican-red);">Better Luck Next Time! 🍀</span>';
+                    prizeDesc.textContent = 'All 12 lucky surprise chits have been claimed for today! Thank you for playing Break My Heart at The Grey Cantina.';
+                }
                 gameResultBox.style.display = 'block';
+                updateTrayUI();
             });
 
             heartsGrid.appendChild(heartBtn);
@@ -501,8 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
         modalQrOutput.innerHTML = '';
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
         const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
-        const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const gameUnlocked = totalPrice >= 150;
+        const gameUnlocked = totalPrice >= 150 && claimedWinnersCount < MAX_LUCKY_WINNERS;
 
         const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('PreOrder ' + orderId)}`;
 
@@ -526,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
         modalPassDetails.innerHTML = `
             <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Ticket ID: ${orderId}</div>
             <div>Amount Payable via UPI: <strong style="color: var(--gold-primary); font-size:1.1rem;">₹${totalPrice}</strong></div>
-            ${gameUnlocked ? '<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Break My Heart Game Reward Unlocked!</div>' : ''}
+            ${gameUnlocked ? `<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Lucky Winner #${claimedWinnersCount + 1} of 12! Game Reward Unlocked!</div>` : '<div style="color: var(--text-muted); font-size:0.8rem; margin-top: 0.25rem;">Better Luck Next Time for Break My Heart Game!</div>'}
             <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem;"><i class="fa-solid fa-envelope-circle-check"></i> Email Receipt will be sent to the email provided above.</div>
         `;
 
@@ -540,7 +553,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
         const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
         const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const gameUnlocked = totalPrice >= 150;
+        const gameUnlocked = totalPrice >= 150 && claimedWinnersCount < MAX_LUCKY_WINNERS;
+
+        if (gameUnlocked) {
+            claimedWinnersCount++;
+            localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
+        }
 
         const orderData = {
             id: orderId,
