@@ -3,20 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Control Tower | The Grey Cantina Live Orders</title>
+    <title>Admin Live Control Tower | The Grey Cantina</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <style>
-        /* Admin Specific Styling Extensions */
-        body {
-            background-color: #0c0e14;
-        }
-
         .admin-nav-bar {
             background: rgba(15, 17, 23, 0.98);
             border-bottom: 2px solid var(--gold-primary);
@@ -59,7 +54,7 @@
             font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
 
         .pulse-dot {
@@ -67,16 +62,9 @@
             height: 8px;
             background: var(--veg-color);
             border-radius: 50%;
-            animation: pulseGlow 1.5s infinite;
+            animation: blinkPulse 1.5s infinite;
         }
 
-        @keyframes pulseGlow {
-            0% { transform: scale(0.9); opacity: 0.6; }
-            50% { transform: scale(1.3); opacity: 1; }
-            100% { transform: scale(0.9); opacity: 0.6; }
-        }
-
-        /* Admin Stats Bar */
         .admin-stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -144,9 +132,10 @@
             font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .admin-filter-btn.active {
+        .admin-filter-btn:hover, .admin-filter-btn.active {
             background: var(--gold-primary);
             color: #0f1117;
             border-color: var(--gold-primary);
@@ -154,99 +143,92 @@
 
         .orders-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
             gap: 1.5rem;
         }
 
         .order-card {
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            padding: 1.35rem;
             display: flex;
             flex-direction: column;
             position: relative;
             box-shadow: var(--shadow-sm);
-            transition: all 0.3s ease;
         }
 
         .order-card.new-order-flash {
-            animation: newOrderHighlight 2s ease;
             border-color: var(--gold-primary);
+            box-shadow: 0 0 25px rgba(245, 166, 35, 0.4);
+            animation: flashGlow 2s ease infinite alternate;
         }
 
-        @keyframes newOrderHighlight {
-            0% { box-shadow: 0 0 30px rgba(245, 166, 35, 0.8); transform: scale(1.02); }
-            100% { box-shadow: var(--shadow-sm); transform: scale(1); }
+        @keyframes flashGlow {
+            0% { border-color: var(--gold-primary); }
+            100% { border-color: var(--mexican-red); }
         }
 
         .order-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            padding-bottom: 0.85rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             margin-bottom: 0.85rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .order-id {
             font-family: var(--font-heading);
+            font-size: 1.15rem;
             font-weight: 800;
-            font-size: 1.2rem;
             color: var(--gold-primary);
         }
 
         .order-time {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
 
-        .order-customer {
-            font-size: 0.95rem;
-            color: #fff;
-            margin-bottom: 0.5rem;
+        .customer-info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm);
+            padding: 0.65rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.85rem;
         }
 
         .order-items-list {
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: var(--radius-sm);
-            padding: 0.75rem;
+            flex-grow: 1;
             margin-bottom: 1rem;
-            max-height: 140px;
-            overflow-y: auto;
         }
 
         .order-item-row {
             display: flex;
             justify-content: space-between;
             font-size: 0.88rem;
-            padding: 0.25rem 0;
+            padding: 0.3rem 0;
             border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
         }
 
-        .order-item-row:last-child { border-bottom: none; }
-
-        .order-footer {
+        .order-total-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            padding-top: 0.75rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .order-total-price {
             font-family: var(--font-heading);
-            font-size: 1.3rem;
             font-weight: 800;
-            color: var(--gold-primary);
+            font-size: 1.1rem;
+            color: #fff;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.85rem;
         }
 
         .status-badge {
-            padding: 0.25rem 0.75rem;
-            border-radius: var(--radius-full);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: var(--radius-full);
             text-transform: uppercase;
         }
 
@@ -294,6 +276,56 @@
             font-size: 3.5rem;
             margin-bottom: 1rem;
             opacity: 0.4;
+        }
+
+        /* ADMIN GAME CONTROL PANEL */
+        .admin-game-panel {
+            background: linear-gradient(145deg, rgba(28, 14, 20, 0.98), rgba(15, 17, 24, 0.99));
+            border: 2px solid var(--mexican-red);
+            border-radius: var(--radius-lg);
+            padding: 1.85rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 0 35px rgba(230, 57, 70, 0.3);
+        }
+        
+        .game-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+        }
+
+        .game-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .game-panel-title i {
+            font-size: 2rem;
+            color: var(--mexican-red);
+        }
+
+        .game-panel-title h2 {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            color: var(--gold-primary);
+        }
+
+        .admin-game-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .admin-poster-img {
+            width: 100%;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--gold-primary);
+            box-shadow: var(--shadow-glow);
         }
     </style>
 </head>
@@ -356,44 +388,84 @@
             <div class="stat-card">
                 <div class="stat-icon icon-games"><i class="fa-solid fa-trophy"></i></div>
                 <div class="stat-info">
-                    <h3>Game Rewards Unlocked</h3>
+                    <h3>12 Winners Claimed</h3>
                     <div class="stat-value" id="statGamesCount">0</div>
                 </div>
             </div>
         </section>
 
-        <!-- Orders Management Controls & Filter Header -->
-        <section class="orders-section-header">
-            <div>
-                <h2 style="font-family: var(--font-heading); color: #fff; font-size: 1.35rem;">
-                    <i class="fa-solid fa-list-check" style="color: var(--gold-primary);"></i> Incoming Orders Feed
-                </h2>
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Orders placed on customer devices update instantly here</span>
+        <!-- ADMIN EXCLUSIVE: BREAK MY HEART GAME CONTROL PANEL -->
+        <section class="admin-game-panel">
+            <div class="game-panel-header">
+                <div class="game-panel-title">
+                    <i class="fa-solid fa-heart-crack"></i>
+                    <div>
+                        <h2>"BREAK MY HEART" VENUE GAME CONTROL PANEL</h2>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">Smash hearts for qualifying customers at venue counter (Limit: 12 Winners)</span>
+                    </div>
+                </div>
+                <button class="btn btn-outline btn-sm" id="adminResetHeartsBtn" style="border-color: var(--mexican-red); color: var(--mexican-red);">
+                    <i class="fa-solid fa-rotate-left"></i> Reset All Hearts & Winners
+                </button>
             </div>
 
-            <div style="display: flex; gap: 1rem; align-items: center;">
-                <div class="status-filters">
-                    <button class="admin-filter-btn active" data-filter="all">All Orders</button>
-                    <button class="admin-filter-btn" data-filter="Pending">Pending</button>
-                    <button class="admin-filter-btn" data-filter="Preparing">Preparing</button>
-                    <button class="admin-filter-btn" data-filter="Served">Served</button>
+            <div class="admin-game-layout">
+                <div>
+                    <img src="assets/game_poster.jpg" alt="Break My Heart Poster" class="admin-poster-img">
                 </div>
 
-                <button class="btn btn-outline btn-sm" id="clearAllOrdersBtn" title="Reset order history">
-                    <i class="fa-solid fa-trash-can"></i> Clear All
-                </button>
+                <div>
+                    <h3 style="font-family: var(--font-heading); color: var(--gold-primary); margin-bottom: 0.5rem;">
+                        Smash Hearts for Counter Customers
+                    </h3>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                        Click any glass heart below when a customer with ₹150+ order arrives at counter to reveal their prize chit:
+                    </p>
+
+                    <div class="hearts-interactive-grid" id="heartsGrid">
+                        <!-- 12 Smashable glass hearts generated via JS -->
+                    </div>
+
+                    <div class="game-result-box" id="gameResultBox" style="display: none;">
+                        <i class="fa-solid fa-gift prize-icon"></i>
+                        <h4 id="prizeTitle">Surprise Unlocked!</h4>
+                        <p id="prizeDesc">You won a Special Gift Chit!</p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Live Orders Feed Container -->
-        <section class="orders-grid" id="ordersGrid">
-            <!-- Dynamically Injected Orders -->
+        <!-- Live Orders Feed Section -->
+        <section class="orders-feed-section">
+            <div class="orders-section-header">
+                <h2 style="font-family: var(--font-heading); color: #fff; font-size: 1.35rem;">
+                    <i class="fa-solid fa-bell" style="color: var(--gold-primary);"></i> Live Order Feed
+                </h2>
+
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <div class="status-filters">
+                        <button class="admin-filter-btn active" data-status="all">All</button>
+                        <button class="admin-filter-btn" data-status="Pending">Pending</button>
+                        <button class="admin-filter-btn" data-status="Preparing">Preparing</button>
+                        <button class="admin-filter-btn" data-status="Served">Served</button>
+                    </div>
+
+                    <button class="btn btn-outline btn-sm" id="clearAllOrdersBtn" style="border-color: rgba(230,57,70,0.5); color: var(--mexican-red);">
+                        <i class="fa-solid fa-trash"></i> Clear Feed
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders Cards Grid -->
+            <div class="orders-grid" id="ordersGrid"></div>
         </section>
 
     </main>
 
-    <!-- Audio alert sound element for incoming orders -->
-    <audio id="newOrderAudio" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+    <!-- Audio chime for incoming orders -->
+    <audio id="newOrderAudio" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+    </audio>
 
     <script src="admin.js"></script>
 </body>

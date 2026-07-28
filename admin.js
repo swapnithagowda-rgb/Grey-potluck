@@ -6,6 +6,16 @@
 document.addEventListener('DOMContentLoaded', () => {
     let orders = [];
     let currentFilter = 'all';
+    let claimedWinnersCount = parseInt(localStorage.getItem('cantina_winners_count') || '0', 10);
+    const MAX_LUCKY_WINNERS = 12;
+
+    const gamePrizes = [
+        { title: "🎁 Free Dessert Voucher!", desc: "Lucky Winner #1: Complimentary Flan-tastic Ginnu or Arroz Con Leche!" },
+        { title: "🍹 Welcome Drink Refill!", desc: "Lucky Winner #2: Second round of Mango meets Mirchi on us!" },
+        { title: "🌮 Free Nacho Guac Portion!", desc: "Lucky Winner #3: Bonus side of crispy tortilla chips & guacamole!" },
+        { title: "🎟️ VIP Cantina Boarding Upgrade!", desc: "Lucky Winner #4: Priority seating & chef's special table treat!" },
+        { title: "🌶️ Mexican Spice Goodie Bag!", desc: "Lucky Winner #5: Exclusive spice blend sample to take home!" }
+    ];
 
     // BroadcastChannel for same-device cross-tab syncing
     const orderChannel = window.BroadcastChannel ? new BroadcastChannel('cantina_orders_channel') : null;
@@ -19,11 +29,66 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = document.querySelectorAll('.admin-filter-btn');
     const clearAllOrdersBtn = document.getElementById('clearAllOrdersBtn');
     const resetGameWinnersBtn = document.getElementById('resetGameWinnersBtn');
+    const adminResetHeartsBtn = document.getElementById('adminResetHeartsBtn');
     const adminWinnersCount = document.getElementById('adminWinnersCount');
+    const heartsGrid = document.getElementById('heartsGrid');
+    const gameResultBox = document.getElementById('gameResultBox');
+    const prizeTitle = document.getElementById('prizeTitle');
+    const prizeDesc = document.getElementById('prizeDesc');
     const newOrderAudio = document.getElementById('newOrderAudio');
 
     // ----------------------------------------------------------------------
-    // 1. FETCH & SYNC ORDERS FROM SERVER & LOCALSTORAGE
+    // 1. BREAK MY HEART ADMIN GAME CONTROLLER
+    // ----------------------------------------------------------------------
+    function renderInteractiveHearts() {
+        if (!heartsGrid) return;
+        heartsGrid.innerHTML = '';
+        if (gameResultBox) gameResultBox.style.display = 'none';
+
+        for (let i = 1; i <= 12; i++) {
+            const heartBtn = document.createElement('button');
+            heartBtn.className = 'glass-heart-btn';
+            heartBtn.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            heartBtn.setAttribute('title', 'Click to smash heart!');
+
+            heartBtn.addEventListener('click', () => {
+                if (heartBtn.classList.contains('smashed')) return;
+
+                heartBtn.classList.add('smashed');
+                heartBtn.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
+
+                if (claimedWinnersCount < MAX_LUCKY_WINNERS) {
+                    claimedWinnersCount++;
+                    localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
+
+                    const randomPrize = gamePrizes[Math.floor(Math.random() * gamePrizes.length)];
+                    if (prizeTitle) prizeTitle.innerHTML = `<span style="color: var(--gold-primary);">Lucky Winner #${claimedWinnersCount} of 12! 🎉</span><br>${randomPrize.title}`;
+                    if (prizeDesc) prizeDesc.textContent = randomPrize.desc;
+                } else {
+                    if (prizeTitle) prizeTitle.innerHTML = '<span style="color: var(--mexican-red);">Better Luck Next Time! 🍀</span>';
+                    if (prizeDesc) prizeDesc.textContent = 'All 12 lucky surprise chits have been claimed for today!';
+                }
+                if (gameResultBox) gameResultBox.style.display = 'block';
+                updateWinnersDisplay();
+            });
+
+            heartsGrid.appendChild(heartBtn);
+        }
+    }
+
+    function resetGameCounter() {
+        claimedWinnersCount = 0;
+        localStorage.setItem('cantina_winners_count', '0');
+        renderInteractiveHearts();
+        updateWinnersDisplay();
+        alert('Break My Heart game winners counter reset to 0! All 12 surprise chits available.');
+    }
+
+    if (resetGameWinnersBtn) resetGameWinnersBtn.addEventListener('click', resetGameCounter);
+    if (adminResetHeartsBtn) adminResetHeartsBtn.addEventListener('click', resetGameCounter);
+
+    // ----------------------------------------------------------------------
+    // 2. FETCH & SYNC ORDERS FROM SERVER & LOCALSTORAGE
     // ----------------------------------------------------------------------
     function fetchServerOrders() {
         fetch('/api/orders')
@@ -59,7 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Play chime audio alert for incoming orders
     function playNewOrderSound() {
         if (newOrderAudio) {
             newOrderAudio.play().catch(() => {});
@@ -69,10 +133,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateWinnersDisplay() {
         const count = localStorage.getItem('cantina_winners_count') || '0';
         if (adminWinnersCount) adminWinnersCount.textContent = count;
+        if (statGamesCount) statGamesCount.textContent = `${count} / 12`;
     }
 
     // ----------------------------------------------------------------------
-    // 2. SERVER-SENT EVENTS (SSE) FOR CROSS-DEVICE LIVE DISPATCH
+    // 3. SERVER-SENT EVENTS (SSE) FOR CROSS-DEVICE LIVE DISPATCH
     // ----------------------------------------------------------------------
     function setupServerStream() {
         if (window.EventSource) {
@@ -111,18 +176,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------------------------
-    // 3. DASHBOARD RENDER & STATS
+    // 4. DASHBOARD RENDER & STATS
     // ----------------------------------------------------------------------
     function updateStats() {
         const totalRev = orders.reduce((sum, o) => sum + (o.total || 0), 0);
         const totalCount = orders.length;
         const pendingCount = orders.filter(o => o.status === 'Pending').length;
-        const gamesCount = orders.filter(o => o.gameUnlocked).length;
 
         statRevenue.textContent = `₹${totalRev}`;
         statOrdersCount.textContent = totalCount;
         statPendingCount.textContent = pendingCount;
-        statGamesCount.textContent = gamesCount;
 
         updateWinnersDisplay();
     }
@@ -163,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 ${order.gameUnlocked ? `
                     <div class="game-unlocked-banner">
-                        <i class="fa-solid fa-gift"></i> Break My Heart Game Reward Unlocked!
+                        <i class="fa-solid fa-gift"></i> Break My Heart Game Reward Qualified!
                     </div>
                 ` : ''}
 
@@ -193,9 +256,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // ----------------------------------------------------------------------
-    // 4. ACTION LISTENERS
-    // ----------------------------------------------------------------------
     window.updateOrderStatus = function(orderId, newStatus) {
         const target = orders.find(o => o.id === orderId);
         if (target) {
@@ -221,7 +281,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Clear All Orders
     clearAllOrdersBtn.addEventListener('click', () => {
         if (confirm('Are you sure you want to clear all orders from the control tower?')) {
             orders = [];
@@ -231,17 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
             fetch('/api/orders/clear', { method: 'POST' }).catch(() => {});
         }
     });
-
-    // Admin Only: Reset Break My Heart Game Winners
-    if (resetGameWinnersBtn) {
-        resetGameWinnersBtn.addEventListener('click', () => {
-            if (confirm('Reset Break My Heart game winners counter back to 0? This will reactivate all 12 lucky surprise chits.')) {
-                localStorage.setItem('cantina_winners_count', '0');
-                updateWinnersDisplay();
-                alert('Break My Heart game winners counter has been reset to 0!');
-            }
-        });
-    }
 
     // Same-device tab storage event listener
     window.addEventListener('storage', (e) => {
@@ -270,6 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial Execution
     fetchServerOrders();
     setupServerStream();
+    renderInteractiveHearts();
     updateWinnersDisplay();
 
     setInterval(fetchServerOrders, 4000);
