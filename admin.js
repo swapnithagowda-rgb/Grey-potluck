@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const statGamesCount = document.getElementById('statGamesCount');
     const filterBtns = document.querySelectorAll('.admin-filter-btn');
     const clearAllOrdersBtn = document.getElementById('clearAllOrdersBtn');
+    const resetGameWinnersBtn = document.getElementById('resetGameWinnersBtn');
+    const adminWinnersCount = document.getElementById('adminWinnersCount');
     const newOrderAudio = document.getElementById('newOrderAudio');
 
     // ----------------------------------------------------------------------
@@ -64,6 +66,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function updateWinnersDisplay() {
+        const count = localStorage.getItem('cantina_winners_count') || '0';
+        if (adminWinnersCount) adminWinnersCount.textContent = count;
+    }
+
     // ----------------------------------------------------------------------
     // 2. SERVER-SENT EVENTS (SSE) FOR CROSS-DEVICE LIVE DISPATCH
     // ----------------------------------------------------------------------
@@ -74,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 try {
                     const data = JSON.parse(event.data);
                     if (data.type === 'NEW_ORDER') {
-                        // Check if order already exists
                         if (!orders.some(o => o.id === data.order.id)) {
                             orders.unshift(data.order);
                             saveOrdersToLocal();
@@ -99,7 +105,6 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             evtSource.onerror = () => {
-                // Failback to polling every 3 seconds if SSE disconnects
                 setTimeout(fetchServerOrders, 3000);
             };
         }
@@ -118,6 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
         statOrdersCount.textContent = totalCount;
         statPendingCount.textContent = pendingCount;
         statGamesCount.textContent = gamesCount;
+
+        updateWinnersDisplay();
     }
 
     function renderDashboard() {
@@ -149,82 +156,54 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="status-badge badge-${(order.status || 'pending').toLowerCase()}">${order.status || 'Pending'}</span>
                 </div>
 
-                <div class="order-customer">
-                    <i class="fa-solid fa-user-tag" style="color: var(--gold-primary);"></i> ${order.customerName || 'Passenger Guest'}
-                    <span style="color: var(--text-muted); font-size: 0.8rem; margin-left: 0.5rem;">(${order.passType || 'Standard Pass'})</span>
+                <div class="customer-info-box">
+                    <div style="font-weight: bold; color: #fff;"><i class="fa-solid fa-user"></i> ${order.customerName || 'Passenger Guest'}</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);"><i class="fa-solid fa-envelope"></i> ${order.customerEmail || 'N/A'}</div>
                 </div>
 
                 ${order.gameUnlocked ? `
                     <div class="game-unlocked-banner">
-                        <i class="fa-solid fa-trophy"></i> ₹150 GAME UNLOCK REWARD QUALIFIED!
+                        <i class="fa-solid fa-gift"></i> Break My Heart Game Reward Unlocked!
                     </div>
                 ` : ''}
 
                 <div class="order-items-list">
-                    ${(order.items || []).map(item => `
+                    ${(order.items || []).map(i => `
                         <div class="order-item-row">
-                            <span><strong>${item.qty}x</strong> ${item.name}</span>
-                            <span style="color: var(--gold-primary); font-weight:700;">₹${item.price * item.qty}</span>
+                            <span>${i.qty}x ${i.name}</span>
+                            <strong>₹${i.price * i.qty}</strong>
                         </div>
                     `).join('')}
                 </div>
 
-                <div class="order-footer">
-                    <div>
-                        <span style="font-size:0.75rem; color: var(--text-muted); display:block;">Bill Total:</span>
-                        <span class="order-total-price">₹${order.total}</span>
-                    </div>
-
-                    <div style="font-size: 0.82rem; color: var(--text-secondary);">
-                        <i class="fa-solid fa-bowl-food"></i> ${(order.items || []).reduce((s,i)=>s+i.qty, 0)} Items
-                    </div>
+                <div class="order-total-row">
+                    <span>Total Amount Paid:</span>
+                    <span class="total-amount">₹${order.total || 0}</span>
                 </div>
 
                 <div class="order-actions">
-                    ${order.status === 'Pending' ? `
-                        <button class="btn btn-outline btn-sm" onclick="updateOrderStatus('${order.id}', 'Preparing')">
-                            <i class="fa-solid fa-fire"></i> Mark Preparing
-                        </button>
-                    ` : ''}
-
-                    ${order.status === 'Preparing' ? `
-                        <button class="btn btn-gold btn-sm" onclick="updateOrderStatus('${order.id}', 'Served')">
-                            <i class="fa-solid fa-circle-check"></i> Mark Served
-                        </button>
-                    ` : ''}
-
-                    ${order.status === 'Served' ? `
-                        <button class="btn btn-primary btn-sm" onclick="updateOrderStatus('${order.id}', 'Completed')">
-                            <i class="fa-solid fa-check-double"></i> Complete
-                        </button>
-                    ` : ''}
-
-                    ${order.status === 'Completed' ? `
-                        <button class="btn btn-outline btn-sm" onclick="deleteOrder('${order.id}')" style="grid-column: span 2;">
-                            <i class="fa-solid fa-trash"></i> Archive Order
-                        </button>
-                    ` : ''}
-
-                    ${order.status !== 'Completed' ? `
-                        <button class="btn btn-outline btn-sm" onclick="deleteOrder('${order.id}')" style="color: var(--mexican-red); border-color: rgba(230,57,70,0.3);">
-                            <i class="fa-solid fa-xmark"></i> Cancel
-                        </button>
-                    ` : ''}
+                    <button class="btn btn-outline btn-sm" onclick="updateOrderStatus('${order.id}', 'Preparing')">
+                        <i class="fa-solid fa-fire"></i> Preparing
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="updateOrderStatus('${order.id}', 'Served')">
+                        <i class="fa-solid fa-check"></i> Served
+                    </button>
                 </div>
             </div>
         `).join('');
     }
 
-    // Inline Action Handlers
+    // ----------------------------------------------------------------------
+    // 4. ACTION LISTENERS
+    // ----------------------------------------------------------------------
     window.updateOrderStatus = function(orderId, newStatus) {
-        const order = orders.find(o => o.id === orderId);
-        if (order) {
-            order.status = newStatus;
-            order.isNew = false;
+        const target = orders.find(o => o.id === orderId);
+        if (target) {
+            target.status = newStatus;
+            target.isNew = false;
             saveOrdersToLocal();
             renderDashboard();
 
-            // Sync with server API
             fetch('/api/orders/update', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -233,19 +212,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.deleteOrder = function(orderId) {
-        orders = orders.filter(o => o.id !== orderId);
-        saveOrdersToLocal();
-        renderDashboard();
-    };
-
-    // Filter Buttons
     filterBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             filterBtns.forEach(b => b.classList.remove('active'));
-            const target = e.currentTarget;
-            target.classList.add('active');
-            currentFilter = target.getAttribute('data-filter');
+            e.currentTarget.classList.add('active');
+            currentFilter = e.currentTarget.getAttribute('data-status');
             renderDashboard();
         });
     });
@@ -261,6 +232,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Admin Only: Reset Break My Heart Game Winners
+    if (resetGameWinnersBtn) {
+        resetGameWinnersBtn.addEventListener('click', () => {
+            if (confirm('Reset Break My Heart game winners counter back to 0? This will reactivate all 12 lucky surprise chits.')) {
+                localStorage.setItem('cantina_winners_count', '0');
+                updateWinnersDisplay();
+                alert('Break My Heart game winners counter has been reset to 0!');
+            }
+        });
+    }
+
     // Same-device tab storage event listener
     window.addEventListener('storage', (e) => {
         if (e.key === 'cantina_orders') {
@@ -269,7 +251,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Same-device BroadcastChannel listener
     if (orderChannel) {
         orderChannel.onmessage = (e) => {
             if (e.data && e.data.type === 'NEW_ORDER') {
@@ -289,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial Execution
     fetchServerOrders();
     setupServerStream();
+    updateWinnersDisplay();
 
-    // Auto-poll server every 4 seconds as a fail-safe for cross-device updates
     setInterval(fetchServerOrders, 4000);
 });
