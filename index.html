@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grey Cantina | Namma Spice, Mexican Vibes</title>
+    <meta name="description" content="Explore the authentic fusion menu of The Grey Cantina potluck - connecting Indian spice and Mexican vibes on a delicious culinary journey from Dubai to Mexico City.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Papel Picado Mexican Bunting Animation Banner -->
+    <div class="papel-picado-banner">
+        <div class="flag flag-red"><span>🇲🇽</span></div>
+        <div class="flag flag-green"><span>🌵</span></div>
+        <div class="flag flag-yellow"><span>🌮</span></div>
+        <div class="flag flag-teal"><span>✈️</span></div>
+        <div class="flag flag-orange"><span>🌶️</span></div>
+        <div class="flag flag-purple"><span>🪅</span></div>
+        <div class="flag flag-red"><span>🎸</span></div>
+        <div class="flag flag-green"><span>🥑</span></div>
+        <div class="flag flag-yellow"><span>🍹</span></div>
+        <div class="flag flag-teal"><span>🇲🇽</span></div>
+        <div class="flag flag-orange"><span>🌽</span></div>
+        <div class="flag flag-purple"><span>✨</span></div>
+    </div>
+
+    <!-- Live Animated Flight Information Ticker -->
+    <div class="flight-ticker-bar" id="flightTicker">
+        <div class="ticker-content">
+            <span><i class="fa-solid fa-plane-departure"></i> FLIGHT GC-2026 NOW BOARDING</span>
+            <span class="ticker-dot">•</span>
+            <span>TRANSIT: DUBAI (DXB) ✈ DESTINATION: MEXICO CITY (MEX)</span>
+            <span class="ticker-dot">•</span>
+            <span>GATE: THE GREY CANTINA</span>
+            <span class="ticker-dot">•</span>
+            <span>FIRST ROUND'S ON US: FREE WELCOME DRINK 🍹</span>
+            <span class="ticker-dot">•</span>
+            <span>PRE-BOOK NOW FOR SURPRISE GAME EXPERIENCE 🎮</span>
+        </div>
+    </div>
+
+    <!-- Main Header / Hero Section -->
+    <header class="cantina-hero">
+        <div class="hero-bg-overlay"></div>
+        
+        <!-- Floating Fiesta Elements -->
+        <div class="floating-deco deco-guitar"><i class="fa-solid fa-guitar"></i></div>
+        <div class="floating-deco deco-pepper"><i class="fa-solid fa-pepper-hot"></i></div>
+        <div class="floating-deco deco-cocktail"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+
+        <div class="container hero-container">
+            <div class="header-top-actions">
+                <div class="quick-stats-pills">
+                    <span class="stat-pill"><i class="fa-solid fa-gift"></i> First Round Free</span>
+                    <span class="stat-pill highlight-pill"><i class="fa-solid fa-trophy"></i> ₹150 Game Unlock</span>
+                </div>
+                
+                <div class="header-btn-group">
+                    <a href="admin.html" target="_blank" class="btn btn-outline" style="border-color: var(--gold-primary); color: var(--gold-primary);" title="Open Admin Live Order Control Tower">
+                        <i class="fa-solid fa-tower-observation"></i> Admin Orders Panel
+                    </a>
+                    <button class="btn btn-outline" id="printMenuBtn" title="Print physical menu card">
+                        <i class="fa-solid fa-print"></i> Print Menu Card
+                    </button>
+                    <button class="btn btn-primary" id="openTrayBtn" title="View selected tray">
+                        <i class="fa-solid fa-basket-shopping"></i> My Tray <span class="tray-badge" id="trayCountBadge">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Title & 3D Logo -->
+            <div class="hero-logo-wrapper">
+                <div class="logo-frame-glow">
+                    <img src="assets/logo.png" alt="The Grey Cantina Logo" class="hero-logo-img" id="heroLogo">
+                </div>
+            </div>
+
+            <div class="hero-tagline-box">
+                <span class="tagline-pill"><i class="fa-solid fa-pepper-hot"></i> NAMMA SPICE, MEXICAN VIBES <i class="fa-solid fa-pepper-hot"></i></span>
+                <p class="hero-subtext">"Connecting cultures, one delicious journey at a time"</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flight Transit Board & Event Perks -->
+    <section class="transit-board-section">
+        <div class="container">
+            <div class="transit-card">
+                <div class="transit-header">
+                    <div class="transit-stamp stamp-dubai">
+                        <div class="stamp-inner">
+                            <i class="fa-solid fa-passport"></i>
+                            <span class="stamp-title">Transit Stamp: Dubai</span>
+                            <span class="stamp-subtitle">DUBAI INTERNATIONAL AIRPORT</span>
+                            <span class="stamp-date">PASSENGER CLASS: VIP FUSION</span>
+                        </div>
+                    </div>
+
+                    <div class="flight-path-graphic">
+                        <div class="plane-line"></div>
+                        <i class="fa-solid fa-plane flight-icon"></i>
+                        <span class="transit-badge">HABIBI COME TO DUBAI ✈ MEXICO</span>
+                    </div>
+
+                    <div class="transit-stamp stamp-mexico">
+                        <div class="stamp-inner">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span class="stamp-title">Destino: Mexico City</span>
+                            <span class="stamp-subtitle">BENITO JUÁREZ AIRPORT</span>
+                            <span class="stamp-date">AUTHENTIC CANTINA VIBES</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Promotional Banners -->
+                <div class="promo-grid">
+                    <div class="promo-card welcome-card">
+                        <div class="promo-icon"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+                        <div class="promo-text">
+                            <h3>"First Round's on Us! 🌵🍹"</h3>
+                            <p>Start your Mexican adventure with a refreshing welcome drink upon arrival.</p>
+                        </div>
+                        <span class="promo-tag">COMPLIMENTARY</span>
+                    </div>
+
+                    <div class="promo-card reward-card">
+                        <div class="promo-icon"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="promo-text">
+                            <h3>Are You Ready?!! 🏆</h3>
+                            <p>Be among the <strong>first 5 to pre-book</strong> or <strong>order over ₹150</strong> to unlock a surprise game experience!</p>
+                        </div>
+                        <span class="promo-tag unlock-tag">SPECIAL REWARD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Navigation Bar -->
+    <nav class="sticky-filter-bar">
+        <div class="container filter-container">
+            <div class="category-tabs" role="tablist" id="categoryTabs">
+                <button class="cat-tab active" data-category="all" role="tab"><i class="fa-solid fa-layer-group"></i> All Items</button>
+                <button class="cat-tab" data-category="starter" role="tab"><i class="fa-solid fa-bowl-food"></i> Starters</button>
+                <button class="cat-tab" data-category="main" role="tab"><i class="fa-solid fa-utensils"></i> Main Course</button>
+                <button class="cat-tab" data-category="dessert" role="tab"><i class="fa-solid fa-ice-cream"></i> Desserts</button>
+                <button class="cat-tab" data-category="beverage" role="tab"><i class="fa-solid fa-glass-water"></i> Beverages</button>
+                <button class="cat-tab" data-category="combo" role="tab"><i class="fa-solid fa-boxes-packing"></i> Combos</button>
+            </div>
+
+            <div class="filter-controls-right">
+                <div class="dietary-filter-group">
+                    <button class="diet-btn active" data-diet="all">All</button>
+                    <button class="diet-btn veg-btn" data-diet="veg"><span class="diet-icon veg-icon"></span> Veg</button>
+                    <button class="diet-btn egg-btn" data-diet="egg"><span class="diet-icon egg-icon"></span> Egg</button>
+                    <button class="diet-btn nonveg-btn" data-diet="non-veg"><span class="diet-icon nonveg-icon"></span> Non-Veg</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Menu Content -->
+    <main class="menu-main-content container">
+
+        <!-- ===================================================================
+             1. DUBAI INTERNATIONAL AIRPORT (DXB) SECTION (Welcome Drinks)
+             =================================================================== -->
+        <section class="menu-group-section airport-section dxb-airport-bg" id="beveragesSection">
+            <!-- Dubai Airport Background Watermark Graphics -->
+            <div class="airport-bg-watermark dxb-watermark">
+                <div class="airport-code-large">DXB</div>
+                <div class="airport-skyline-svg">
+                    <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+                        <!-- Burj Khalifa & Dubai Skyline Silhouette -->
+                        <path fill="currentColor" opacity="0.08" d="M0,200 L0,180 L40,180 L40,160 L60,160 L60,200 L120,200 L120,140 L150,140 L150,110 L160,110 L160,50 L163,50 L163,10 L167,10 L167,50 L170,50 L170,110 L180,110 L180,140 L210,140 L210,200 L280,200 L280,150 L310,130 L340,150 L340,200 L400,200 L400,120 L430,100 L460,120 L460,200 L550,200 L550,140 L580,140 L580,200 L650,200 L650,160 L700,160 L700,200 L760,200 L760,130 L800,130 L800,200 L870,200 L870,150 L920,150 L920,200 L1000,200 Z" />
+                        <!-- Airport Radar & Airplane Curve -->
+                        <path fill="none" stroke="currentColor" stroke-dasharray="8,8" stroke-width="2" opacity="0.15" d="M50,180 Q300,20 600,100 T950,50" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Dubai Gate Board Header -->
+            <div class="airport-gate-board dxb-board">
+                <div class="gate-info-left">
+                    <span class="gate-code-pill"><i class="fa-solid fa-plane-arrival"></i> TRANSIT HUB: DXB</span>
+                    <h2 class="airport-name-heading">DUBAI INTERNATIONAL AIRPORT</h2>
+                    <span class="gate-subtext">Transit Stamp • Welcome Refreshment Lounge</span>
+                </div>
+                <div class="gate-status-right">
+                    <span class="status-live-badge"><i class="fa-solid fa-circle"></i> NOW SERVING</span>
+                    <span class="flight-no">FLIGHT GC-2026</span>
+                </div>
+            </div>
+
+            <div class="menu-cards-grid" id="beverageGrid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             2. BENITO JUÁREZ INTERNATIONAL AIRPORT (MEX) MEXICO CITY SECTION
+             =================================================================== -->
+        <section class="menu-group-section airport-section mex-airport-bg" id="mexicoSection">
+            <!-- Mexico City Airport Background Watermark Graphics -->
+            <div class="airport-bg-watermark mex-watermark">
+                <div class="airport-code-large">MEX</div>
+                <div class="airport-skyline-svg">
+                    <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+                        <!-- Chichen Itza Pyramid & Mexico City Airport Skyline Silhouette -->
+                        <path fill="currentColor" opacity="0.08" d="M0,200 L0,180 L50,180 L50,200 L120,200 L140,180 L160,180 L180,160 L200,160 L220,140 L240,140 L260,120 L300,120 L320,140 L340,140 L360,160 L380,160 L400,180 L420,180 L440,200 L550,200 L550,150 L600,130 L650,150 L650,200 L720,200 L740,170 L780,170 L800,200 L880,200 L880,140 L940,140 L940,200 L1000,200 Z" />
+                        <!-- Cacti & Sombrero silhouettes on sides -->
+                        <path fill="currentColor" opacity="0.12" d="M30,200 L30,150 L20,150 L20,130 L30,130 L30,110 L40,110 L40,130 L50,130 L50,150 L40,150 L40,200 Z M950,200 L950,140 L940,140 L940,120 L950,120 L950,100 L960,100 L960,120 L970,120 L970,140 L960,140 L960,200 Z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Mexico City Gate Board Header -->
+            <div class="airport-gate-board mex-board">
+                <div class="gate-info-left">
+                    <span class="gate-code-pill mex-pill"><i class="fa-solid fa-location-dot"></i> DESTINATION HUB: MEX</span>
+                    <h2 class="airport-name-heading">BENITO JUÁREZ INTERNATIONAL AIRPORT</h2>
+                    <span class="gate-subtext">Mexico City • Authentic Starters, Mains & Desserts</span>
+                </div>
+                <div class="gate-status-right">
+                    <span class="status-live-badge mex-badge"><i class="fa-solid fa-fire"></i> FIESTA ACTIVE</span>
+                    <span class="flight-no">DESTINATION MEX</span>
+                </div>
+            </div>
+
+            <!-- Starters -->
+            <div class="menu-sub-category">
+                <h3 class="sub-cat-title"><i class="fa-solid fa-pepper-hot"></i> Starters & Appetizers</h3>
+                <div class="menu-cards-grid" id="startersGrid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Mains -->
+            <div class="menu-sub-category">
+                <h3 class="sub-cat-title"><i class="fa-solid fa-utensils"></i> Main Courses</h3>
+                <div class="menu-cards-grid" id="mainsGrid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="menu-sub-category">
+                <h3 class="sub-cat-title"><i class="fa-solid fa-cookie-bite"></i> Desserts & Sweet Endings</h3>
+                <div class="menu-cards-grid" id="dessertsGrid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Wax-Seal Combos Showcase -->
+        <section class="menu-group-section combo-section" id="combosSection">
+            <div class="section-title-badge combo-badge-header">
+                <div class="badge-title-wrap">
+                    <i class="fa-solid fa-certificate"></i>
+                    <div>
+                        <h2>SPECIAL COMBO OFFERS!!</h2>
+                        <span class="section-subtitle">Bundled perfection for maximum flavor value</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="combo-seals-grid" id="comboGrid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Pre-Order Banner -->
+        <section class="preorder-info-section">
+            <div class="preorder-card">
+                <div class="qr-col">
+                    <div class="qr-frame">
+                        <div id="preorderQrCanvas" class="qr-canvas-box"></div>
+                        <span class="qr-label">Scan here to pre-order</span>
+                    </div>
+                </div>
+                <div class="info-col">
+                    <h3 class="preorder-title">Pre-Order & Unlock Special Perks!</h3>
+                    <p class="preorder-desc">
+                        Be among the <strong>first 5 to pre-book</strong> or order over <strong>₹150</strong> to unlock a surprise game experience at the venue!
+                    </p>
+                    <div class="preorder-steps">
+                        <div class="step-item"><span class="step-num">1</span> Pick your favorite items or combo</div>
+                        <div class="step-item"><span class="step-num">2</span> Open your Tray to generate your QR Pass</div>
+                        <div class="step-item"><span class="step-num">3</span> Show your QR code at the counter!</div>
+                    </div>
+                    <button class="btn btn-gold btn-lg" id="generateQrBtn">
+                        <i class="fa-solid fa-qrcode"></i> Generate Pre-Order QR Pass
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer & Allergen Warning -->
+    <footer class="cantina-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-legend">
+                    <h4><i class="fa-solid fa-circle-info"></i> Dietary Markings Legend</h4>
+                    <div class="legend-items">
+                        <span class="legend-badge"><span class="diet-icon veg-icon"></span> Vegetarian</span>
+                        <span class="legend-badge"><span class="diet-icon egg-icon"></span> Contains Egg</span>
+                        <span class="legend-badge"><span class="diet-icon nonveg-icon"></span> Non-Vegetarian</span>
+                    </div>
+                </div>
+
+                <div class="footer-allergen">
+                    <h4><i class="fa-solid fa-triangle-exclamation"></i> General Allergen Warning</h4>
+                    <p>The menu items may contain or come into contact with common allergens like wheat, eggs, nuts, milk, etc. Please look into the description before ordering if you are allergic to any ingredients.</p>
+                </div>
+            </div>
+
+            <div class="traveler-quote-box">
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p class="quote-text">Traveler Reflection: Great Journeys are remembered by the flavors we discover and the people we share them with!</p>
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Grey Cantina Potluck • All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Tray Drawer -->
+    <div class="tray-drawer-overlay" id="trayOverlay"></div>
+    <aside class="tray-drawer" id="trayDrawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> My Cantina Tray</h3>
+            <button class="close-drawer-btn" id="closeTrayBtn">&times;</button>
+        </div>
+
+        <div class="drawer-body" id="trayBody">
+            <div class="empty-tray-msg" id="emptyTrayMsg">
+                <i class="fa-solid fa-utensils"></i>
+                <p>Your tray is currently empty!</p>
+                <span>Add delicious dishes from the menu to start your order.</span>
+            </div>
+            <div class="tray-items-list" id="trayItemsList"></div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="game-unlock-progress" id="gameUnlockBox">
+                <div class="progress-info">
+                    <span><i class="fa-solid fa-trophy"></i> ₹150 Game Unlock Reward</span>
+                    <span id="progressStatusText">₹0 / ₹150</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+                </div>
+                <small class="progress-tip" id="progressTip">Add ₹150+ to tray to unlock the surprise game!</small>
+            </div>
+
+            <div class="tray-summary-line">
+                <span>Total Amount:</span>
+                <span class="tray-total-price" id="trayTotalAmount">₹0</span>
+            </div>
+
+            <button class="btn btn-gold btn-block btn-lg" id="checkoutPreorderBtn">
+                <i class="fa-solid fa-qrcode"></i> Generate Pre-Order Ticket
+            </button>
+        </div>
+    </aside>
+
+    <!-- QR Code / Order Confirmation Modal -->
+    <div class="modal-overlay" id="qrModalOverlay">
+        <div class="modal-card">
+            <button class="close-modal-btn" id="closeQrModalBtn">&times;</button>
+            <div class="modal-header-badge">
+                <i class="fa-solid fa-plane"></i> BOARDING PASS & PRE-ORDER
+            </div>
+            <h3 class="modal-title">The Grey Cantina Pre-Order Pass</h3>
+            <p class="modal-subtitle">Present this QR code at the counter to claim your order!</p>
+
+            <div class="modal-qr-container">
+                <div id="modalQrOutput" class="qr-canvas-holder"></div>
+                <div class="pass-details" id="modalPassDetails"></div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="downloadPassBtn">
+                    <i class="fa-solid fa-download"></i> Save Ticket Info
+                </button>
+                <button class="btn btn-primary" id="confirmDoneBtn">
+                    <i class="fa-solid fa-check"></i> Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

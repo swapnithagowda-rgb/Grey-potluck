@@ -1,0 +1,584 @@
+/* ==========================================================================
+   THE GREY CANTINA - MENU APPLICATION JS LOGIC
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // ----------------------------------------------------------------------
+    // 1. DATASET: Complete Menu Items & Combos
+    // ----------------------------------------------------------------------
+    const menuItems = [
+        // BEVERAGES
+        {
+            id: 'bev-1',
+            name: 'Mango meets Mirchi',
+            category: 'beverage',
+            diet: 'veg',
+            price: 49,
+            spice: '🌶️ Sweet & Spicy',
+            sealTag: 'WELCOME DRINK',
+            tagline: 'Where sweet says "Hola!" to spice',
+            description: 'Vibrant, non-alcoholic beverage that delivers a perfect balance of tropical sweetness and an invigorating spicy kick.',
+            image: 'assets/mango_mirchi.png',
+            origin: 'Dubai Transit Special'
+        },
+        // STARTERS
+        {
+            id: 'star-1',
+            name: 'Nacho Guac',
+            category: 'starter',
+            diet: 'veg',
+            price: 99,
+            spice: '🌿 Fresh Mild',
+            sealTag: 'STARTER',
+            tagline: 'Amor at first dip!',
+            description: 'Crispy, golden tortilla chips paired with house-made guacamole—crafted from ripe avocados, fresh lime, crisp red onions, tomatoes, and cilantro for the ultimate crunchy bite.',
+            image: 'assets/nacho_guac.png',
+            origin: 'Benito Juárez Airport'
+        },
+        {
+            id: 'star-2',
+            name: 'Melon Felon',
+            category: 'starter',
+            diet: 'veg',
+            price: 49,
+            spice: '🌶️ Tajín Zing',
+            sealTag: 'STARTER',
+            tagline: 'Sweet watermelon salad that\'s dressed to impress',
+            description: 'Crisp watermelon cubes tossed with fresh mint, citrusy lime juice, and a vibrant dust of chili-lime Tajín seasoning.',
+            image: 'assets/melon_felon.png',
+            origin: 'Benito Juárez Airport'
+        },
+        {
+            id: 'star-3',
+            name: 'Esquites',
+            category: 'starter',
+            diet: 'veg',
+            price: 25,
+            spice: '🌶️ Smoked Tang',
+            sealTag: 'STARTER',
+            tagline: 'Sweet Corn Senorita - Love in Every Spoonful!',
+            description: 'Smoked sweet corn kernels cut fresh from the cob, tossed in a creamy, tangy sauce with lime juice. Finished with crumbled cheese and chili powder.',
+            image: 'assets/esquites.png',
+            origin: 'Benito Juárez Airport'
+        },
+        {
+            id: 'star-4',
+            name: 'Huevos Aguachile',
+            category: 'starter',
+            diet: 'egg',
+            price: 19,
+            spice: '🌶️🌶️ Egg-stra Spicy',
+            sealTag: 'STARTER',
+            tagline: 'Egg-stra spicy, Egg-stra nice',
+            description: 'A bold, high-protein Mexican dish featuring tender boiled eggs marinated in a zesty, citrusy, and spicy blend of fresh lime juice, serrano peppers, cilantro, and red onion.',
+            image: 'assets/huevos_aguachile.png',
+            origin: 'Benito Juárez Airport'
+        },
+        // MAINS
+        {
+            id: 'main-1',
+            name: 'Arroz Rojo Mojo',
+            category: 'main',
+            diet: 'veg',
+            price: 79,
+            spice: '🌶️ Warm Mojo',
+            sealTag: 'MAIN COURSE',
+            tagline: 'A treasure chest of Mexican goodness',
+            description: 'Fragrant rice cooked in a rich, house-made red mojo sauce featuring roasted red peppers, garlic, and a blend of warm spices. A savory side with garlic zest.',
+            image: 'assets/arroz_rojo.png',
+            origin: 'Benito Juárez Airport'
+        },
+        {
+            id: 'main-2',
+            name: 'Chick-In Biryani',
+            category: 'main',
+            diet: 'non-veg',
+            price: 99,
+            spice: '🌶️🌶️ Bold Spiced',
+            sealTag: 'MAIN COURSE',
+            tagline: 'Flavory, aromatic spiced biryani perfection',
+            description: 'Tender chicken marinated in house spices and layered with long-grain basmati rice.',
+            image: 'assets/biryani.png',
+            origin: 'Namma Fusion Kitchen'
+        },
+        {
+            id: 'main-3',
+            name: 'Bisi Bae-le Bath',
+            category: 'main',
+            diet: 'veg',
+            price: 79,
+            spice: '🌶️ Desi Warmth',
+            sealTag: 'MAIN COURSE',
+            tagline: 'Karnataka\'s heartthrob meets Mexican warmth',
+            description: 'Spiced lentil rice cooked with vegetables and ghee, infused with warm aromatic spices.',
+            image: 'assets/bisi_bele_bath.png',
+            origin: 'Namma Fusion Kitchen'
+        },
+        {
+            id: 'main-4',
+            name: 'Methi / Pala-King Paratha',
+            category: 'main',
+            diet: 'veg',
+            price: 49,
+            spice: '🌿 Buttery Herb',
+            sealTag: 'MAIN COURSE',
+            tagline: 'King of Parathas!',
+            description: 'Fresh fenugreek or spinach layered flatbread grilled golden with butter.',
+            image: 'assets/paratha.png',
+            origin: 'Namma Fusion Kitchen'
+        },
+        {
+            id: 'main-5',
+            name: 'Santhosh\'s Desi Chicken',
+            category: 'main',
+            diet: 'non-veg',
+            price: 89,
+            spice: '🌶️🌶️ Rustic Spicy',
+            sealTag: 'MAIN COURSE',
+            tagline: 'Rustic desi chicken curry with bold spices',
+            description: 'Slow-cooked chicken in a rich, onion-tomato gravy packed with authentic local spices.',
+            image: 'assets/desi_chicken.png',
+            origin: 'Namma Fusion Kitchen'
+        },
+        // DESSERTS
+        {
+            id: 'des-1',
+            name: 'Flan-tastic Ginnu',
+            category: 'dessert',
+            diet: 'egg',
+            price: 59,
+            spice: '🍯 Sweet Caramel',
+            sealTag: 'DESSERT',
+            tagline: 'Born in India, trained in Mexico',
+            description: 'Velvety, dense custard infused with premium vanilla bean extract, inverted to release a deeply caramelized, sweet syrup coating.',
+            image: 'assets/flan_ginnu.png',
+            origin: 'Benito Juárez Airport'
+        },
+        {
+            id: 'des-2',
+            name: 'Arroz Con Leche',
+            category: 'dessert',
+            diet: 'veg',
+            price: 59,
+            spice: '🍂 Cinnamon Kiss',
+            sealTag: 'DESSERT',
+            tagline: 'Rice to Romance, Cinnamon kiss in every bite',
+            description: 'A comforting, traditional Mexican-style rice pudding infused with cinnamon sticks and finished with a dusting of ground cinnamon.',
+            image: 'assets/arroz_con_leche.png',
+            origin: 'Benito Juárez Airport'
+        }
+    ];
+
+    const comboOffers = [
+        {
+            id: 'combo-1',
+            name: 'Bisi Bae Combo',
+            price: 185,
+            items: ['Bisi Bae-le Bath', 'Melon Felon', 'Any Dessert'],
+            tagline: 'Comforting & Sweet Fusion'
+        },
+        {
+            id: 'combo-2',
+            name: 'Sweet & Smoked Combo',
+            price: 149,
+            items: ['Arroz Con Leche', 'Esquites', 'Any Dessert'],
+            tagline: 'Sweet Corn & Cinnamon Fiesta'
+        },
+        {
+            id: 'combo-3',
+            name: 'Santhosh\'s Feast Combo',
+            price: 199,
+            items: ['Chick-In Biryani', 'Santhosh\'s Desi Chicken', 'H. Aguachile'],
+            tagline: 'High-Protein Mexican & Desi Power Combo'
+        },
+        {
+            id: 'combo-4',
+            name: 'Paratha Power Combo',
+            price: 125,
+            items: ['Methi / Pala-King Paratha', 'H. Aguachile', 'Any Dessert'],
+            tagline: 'Vegetable & Egg Paratha Treat'
+        }
+    ];
+
+    // State Variables
+    let currentCategory = 'all';
+    let currentDiet = 'all';
+    let tray = [];
+
+    // DOM Elements
+    const beverageGrid = document.getElementById('beverageGrid');
+    const startersGrid = document.getElementById('startersGrid');
+    const mainsGrid = document.getElementById('mainsGrid');
+    const dessertsGrid = document.getElementById('dessertsGrid');
+    const comboGrid = document.getElementById('comboGrid');
+
+    const categoryTabs = document.querySelectorAll('.cat-tab');
+    const dietBtns = document.querySelectorAll('.diet-btn');
+
+    const openTrayBtn = document.getElementById('openTrayBtn');
+    const closeTrayBtn = document.getElementById('closeTrayBtn');
+    const trayDrawer = document.getElementById('trayDrawer');
+    const trayOverlay = document.getElementById('trayOverlay');
+    const trayItemsList = document.getElementById('trayItemsList');
+    const emptyTrayMsg = document.getElementById('emptyTrayMsg');
+    const trayTotalAmount = document.getElementById('trayTotalAmount');
+    const trayCountBadge = document.getElementById('trayCountBadge');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const progressStatusText = document.getElementById('progressStatusText');
+    const progressTip = document.getElementById('progressTip');
+    const checkoutPreorderBtn = document.getElementById('checkoutPreorderBtn');
+
+    const qrModalOverlay = document.getElementById('qrModalOverlay');
+    const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+    const modalQrOutput = document.getElementById('modalQrOutput');
+    const modalPassDetails = document.getElementById('modalPassDetails');
+    const generateQrBtn = document.getElementById('generateQrBtn');
+    const printMenuBtn = document.getElementById('printMenuBtn');
+
+    // ----------------------------------------------------------------------
+    // RENDER FUNCTIONS
+    // ----------------------------------------------------------------------
+    function getDietIcon(diet) {
+        if (diet === 'veg') return '<span class="diet-icon veg-icon" title="Vegetarian"></span>';
+        if (diet === 'egg') return '<span class="diet-icon egg-icon" title="Contains Egg"></span>';
+        if (diet === 'non-veg') return '<span class="diet-icon nonveg-icon" title="Non-Vegetarian"></span>';
+        return '';
+    }
+
+    function getItemTrayQty(id) {
+        const found = tray.find(t => t.id === id);
+        return found ? found.qty : 0;
+    }
+
+    function createDishCardHTML(item) {
+        const qty = getItemTrayQty(item.id);
+
+        return `
+            <div class="dish-card" data-id="${item.id}" data-category="${item.category}" data-diet="${item.diet}">
+                <div class="card-image-wrap">
+                    <img src="${item.image}" alt="${item.name}" class="dish-img">
+                    <div class="card-image-overlay"></div>
+                    <span class="wax-seal-badge"><i class="fa-solid fa-stamp"></i> ${item.sealTag}</span>
+                    <span class="dish-diet-badge">${getDietIcon(item.diet)}</span>
+                    <span class="spice-meter">${item.spice}</span>
+                </div>
+                <div class="dish-content">
+                    <div class="dish-header-row">
+                        <h4 class="dish-title">${item.name}</h4>
+                        <span class="dish-price">₹${item.price}</span>
+                    </div>
+                    <div class="dish-tagline">"${item.tagline}"</div>
+                    <p class="dish-description">${item.description}</p>
+                    <div class="dish-action-row">
+                        <span class="origin-tag"><i class="fa-solid fa-plane"></i> ${item.origin}</span>
+                        ${qty > 0 ? `
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeTrayQty('${item.id}', -1)">-</button>
+                                <span>${qty}</span>
+                                <button class="qty-btn" onclick="changeTrayQty('${item.id}', 1)">+</button>
+                            </div>
+                        ` : `
+                            <button class="add-tray-btn" onclick="addToTray('${item.id}')">
+                                <i class="fa-solid fa-plus"></i> Add to Tray
+                            </button>
+                        `}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function createComboCardHTML(combo) {
+        const qty = getItemTrayQty(combo.id);
+
+        return `
+            <div class="combo-card">
+                <div class="wax-seal-graphic">
+                    <i class="fa-solid fa-certificate"></i>
+                </div>
+                <h4 class="combo-title">${combo.name}</h4>
+                <ul class="combo-items-list">
+                    ${combo.items.map(it => `<li><i class="fa-solid fa-check" style="color: var(--gold-primary); font-size:0.75rem;"></i> ${it}</li>`).join('')}
+                </ul>
+                <div class="combo-price-tag">Rs.${combo.price}</div>
+                ${qty > 0 ? `
+                    <div class="qty-controls" style="width:100%; justify-content:center;">
+                        <button class="qty-btn" onclick="changeTrayQty('${combo.id}', -1)">-</button>
+                        <span style="padding: 0 0.5rem;">${qty} Combo In Tray</span>
+                        <button class="qty-btn" onclick="changeTrayQty('${combo.id}', 1)">+</button>
+                    </div>
+                ` : `
+                    <button class="add-tray-btn" onclick="addComboToTray('${combo.id}')" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-plus"></i> Add Combo to Tray
+                    </button>
+                `}
+            </div>
+        `;
+    }
+
+    function renderMenu() {
+        const filtered = menuItems.filter(item => {
+            const matchesCategory = currentCategory === 'all' || item.category === currentCategory || (currentCategory === 'combo');
+            const matchesDiet = currentDiet === 'all' || item.diet === currentDiet;
+            return matchesCategory && matchesDiet;
+        });
+
+        const beverages = filtered.filter(i => i.category === 'beverage');
+        const starters = filtered.filter(i => i.category === 'starter');
+        const mains = filtered.filter(i => i.category === 'main');
+        const desserts = filtered.filter(i => i.category === 'dessert');
+
+        beverageGrid.innerHTML = beverages.map(createDishCardHTML).join('');
+        startersGrid.innerHTML = starters.map(createDishCardHTML).join('');
+        mainsGrid.innerHTML = mains.map(createDishCardHTML).join('');
+        dessertsGrid.innerHTML = desserts.map(createDishCardHTML).join('');
+
+        if (currentCategory === 'all' || currentCategory === 'combo') {
+            comboGrid.innerHTML = comboOffers.map(createComboCardHTML).join('');
+            document.getElementById('combosSection').style.display = 'block';
+        } else {
+            document.getElementById('combosSection').style.display = 'none';
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // TRAY BASKET & CALCULATION LOGIC
+    // ----------------------------------------------------------------------
+    window.addToTray = function(itemId) {
+        const item = menuItems.find(i => i.id === itemId);
+        if (!item) return;
+
+        const existing = tray.find(t => t.id === item.id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            tray.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+        }
+        updateTrayUI();
+        renderMenu(); // Re-render for quick-add buttons
+    };
+
+    window.addComboToTray = function(comboId) {
+        const combo = comboOffers.find(c => c.id === comboId);
+        if (!combo) return;
+
+        const existing = tray.find(t => t.id === combo.id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            tray.push({ id: combo.id, name: combo.name, price: combo.price, qty: 1 });
+        }
+        updateTrayUI();
+        renderMenu();
+    };
+
+    window.changeTrayQty = function(id, delta) {
+        const index = tray.findIndex(t => t.id === id);
+        if (index === -1) return;
+
+        tray[index].qty += delta;
+        if (tray[index].qty <= 0) {
+            tray.splice(index, 1);
+        }
+        updateTrayUI();
+        renderMenu();
+    };
+
+    function updateTrayUI() {
+        const totalItemsCount = tray.reduce((sum, i) => sum + i.qty, 0);
+        const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+        trayCountBadge.textContent = totalItemsCount;
+        trayTotalAmount.textContent = `₹${totalPrice}`;
+
+        const goal = 150;
+        const percent = Math.min(100, Math.round((totalPrice / goal) * 100));
+        progressBarFill.style.width = `${percent}%`;
+        progressStatusText.textContent = `₹${totalPrice} / ₹${goal}`;
+
+        if (totalPrice >= goal) {
+            progressTip.innerHTML = '<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> Surprise Game Unlocked! Show pass at venue.</span>';
+        } else {
+            progressTip.textContent = `Add ₹${goal - totalPrice} more to unlock the surprise game experience!`;
+        }
+
+        if (tray.length === 0) {
+            emptyTrayMsg.style.display = 'block';
+            trayItemsList.innerHTML = '';
+        } else {
+            emptyTrayMsg.style.display = 'none';
+            trayItemsList.innerHTML = tray.map(item => `
+                <div class="tray-item-row">
+                    <div class="tray-item-info">
+                        <h4>${item.name}</h4>
+                        <span>₹${item.price * item.qty} (₹${item.price} each)</span>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeTrayQty('${item.id}', -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeTrayQty('${item.id}', 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    function openTrayDrawer() {
+        trayDrawer.classList.add('active');
+        trayOverlay.classList.add('active');
+    }
+
+    function closeTrayDrawer() {
+        trayDrawer.classList.remove('active');
+        trayOverlay.classList.remove('active');
+    }
+
+    openTrayBtn.addEventListener('click', openTrayDrawer);
+    closeTrayBtn.addEventListener('click', closeTrayDrawer);
+    trayOverlay.addEventListener('click', closeTrayDrawer);
+
+    // ----------------------------------------------------------------------
+    // PRE-ORDER QR CODE GENERATOR & ADMIN DISPATCH
+    // ----------------------------------------------------------------------
+    const orderChannel = window.BroadcastChannel ? new BroadcastChannel('cantina_orders_channel') : null;
+
+    function generatePreorderPass() {
+        modalQrOutput.innerHTML = '';
+        const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
+        const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const gameUnlocked = totalPrice >= 150;
+
+        // Create order object to sync with Admin Control Tower
+        const orderData = {
+            id: orderId,
+            timestamp: timestamp,
+            customerName: `Passenger Guest`,
+            passType: 'VIP Cantina Pass',
+            items: tray.length > 0 ? [...tray] : [{ id: 'bev-welcome', name: 'Welcome Drink (Complimentary)', price: 0, qty: 1 }],
+            total: totalPrice,
+            gameUnlocked: gameUnlocked,
+            status: 'Pending',
+            isNew: true
+        };
+
+        // Save order to localStorage
+        try {
+            const existingOrders = JSON.parse(localStorage.getItem('cantina_orders') || '[]');
+            existingOrders.unshift(orderData);
+            localStorage.setItem('cantina_orders', JSON.stringify(existingOrders));
+        } catch (e) {
+            console.error('LocalStorage error:', e);
+        }
+
+        // Send order via API to server for cross-device syncing (mobile phone -> admin laptop)
+        fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderData)
+        }).then(res => res.json()).then(data => {
+            console.log('Order synced to server:', data);
+        }).catch(err => {
+            console.warn('Local server API offline, fallback to browser BroadcastChannel');
+        });
+
+        // Broadcast live event to open Admin Dashboard tabs
+        if (orderChannel) {
+            orderChannel.postMessage({ type: 'NEW_ORDER', order: orderData });
+        }
+
+        let passContent = `THE GREY CANTINA - PRE-ORDER PASS\n`;
+        passContent += `Order ID: ${orderId}\n`;
+        passContent += `Time: ${timestamp}\n`;
+        passContent += `-------------------------\n`;
+        
+        if (tray.length === 0) {
+            passContent += `1x Welcome Drink (Complimentary)\n`;
+        } else {
+            tray.forEach(i => {
+                passContent += `${i.qty}x ${i.name} = Rs.${i.price * i.qty}\n`;
+            });
+        }
+        passContent += `-------------------------\n`;
+        passContent += `Total: Rs.${totalPrice}\n`;
+        if (gameUnlocked) {
+            passContent += `GAME REWARD: UNLOCKED! 🎮\n`;
+        }
+
+        if (window.QRCode) {
+            new QRCode(modalQrOutput, {
+                text: passContent,
+                width: 160,
+                height: 160,
+                colorDark : "#0f1117",
+                colorLight : "#ffffff"
+            });
+        } else {
+            modalQrOutput.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(passContent)}" alt="QR Pass">`;
+        }
+
+        modalPassDetails.innerHTML = `
+            <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Pass ID: ${orderId} (${timestamp})</div>
+            <div>Total Order Value: <strong>₹${totalPrice}</strong></div>
+            ${gameUnlocked ? '<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Surprise Game Reward Unlocked!</div>' : ''}
+            <div style="font-size: 0.78rem; color: #2a9d8f; margin-top: 0.5rem; font-weight: bold;"><i class="fa-solid fa-paper-plane"></i> Sent to Admin Control Tower live!</div>
+        `;
+
+        qrModalOverlay.classList.add('active');
+    }
+
+    generateQrBtn.addEventListener('click', generatePreorderPass);
+    checkoutPreorderBtn.addEventListener('click', () => {
+        closeTrayDrawer();
+        generatePreorderPass();
+    });
+
+    closeQrModalBtn.addEventListener('click', () => { qrModalOverlay.classList.remove('active'); });
+    document.getElementById('confirmDoneBtn').addEventListener('click', () => { qrModalOverlay.classList.remove('active'); });
+
+    document.getElementById('downloadPassBtn').addEventListener('click', () => {
+        alert('Your Boarding Pass details have been formatted! You can take a screenshot or present the screen at the event counter.');
+    });
+
+    const preorderQrCanvas = document.getElementById('preorderQrCanvas');
+    if (preorderQrCanvas) {
+        if (window.QRCode) {
+            new QRCode(preorderQrCanvas, {
+                text: "https://thegreycantina.potluck/preorder",
+                width: 140,
+                height: 140,
+                colorDark : "#0f1117",
+                colorLight : "#ffffff"
+            });
+        } else {
+            preorderQrCanvas.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://thegreycantina.potluck/preorder" alt="Pre-order QR">`;
+        }
+    }
+
+    // Filter Listeners
+    categoryTabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            categoryTabs.forEach(t => t.classList.remove('active'));
+            const target = e.currentTarget;
+            target.classList.add('active');
+            currentCategory = target.getAttribute('data-category');
+            renderMenu();
+        });
+    });
+
+    dietBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            dietBtns.forEach(b => b.classList.remove('active'));
+            const target = e.currentTarget;
+            target.classList.add('active');
+            currentDiet = target.getAttribute('data-diet');
+            renderMenu();
+        });
+    });
+
+    printMenuBtn.addEventListener('click', () => { window.print(); });
+
+    // Initial Execution
+    renderMenu();
+    updateTrayUI();
+});
