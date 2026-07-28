@@ -125,12 +125,12 @@
                     </div>
 
                     <div class="promo-card reward-card">
-                        <div class="promo-icon"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="promo-icon"><i class="fa-solid fa-heart-crack"></i></div>
                         <div class="promo-text">
-                            <h3>Are You Ready?!! 🏆</h3>
-                            <p>Be among the <strong>first 5 to pre-book</strong> or <strong>order over ₹150</strong> to unlock a surprise game experience!</p>
+                            <h3>"Break My Heart" Game! 💔🔨</h3>
+                            <p>Order over <strong>₹150</strong> or <strong>first 5 pre-bookers</strong> to smash a heart & win exciting prizes!</p>
                         </div>
-                        <span class="promo-tag unlock-tag">SPECIAL REWARD</span>
+                        <span class="promo-tag unlock-tag">GAME REWARD</span>
                     </div>
                 </div>
             </div>
@@ -245,6 +245,57 @@
             <div class="combo-seals-grid" id="comboGrid"></div>
         </section>
 
+        <!-- ===================================================================
+             3. "BREAK MY HEART" SURPRISE GAME SHOWCASE SECTION
+             =================================================================== -->
+        <section class="menu-group-section game-showcase-section" id="gameSection">
+            <div class="game-poster-card">
+                <div class="game-poster-img-wrap">
+                    <img src="assets/game_poster.jpg" alt="Break My Heart Game Poster" class="game-poster-img">
+                    <span class="game-highlight-badge"><i class="fa-solid fa-trophy"></i> UNLOCK AT ₹150</span>
+                </div>
+
+                <div class="game-info-col">
+                    <span class="game-tag-pill"><i class="fa-solid fa-heart-crack"></i> EXCLUSIVE VENUE GAME</span>
+                    <h2 class="game-main-title">BREAK MY HEART!</h2>
+                    <p class="game-tagline-text">"BREAK IT • FIND IT • WIN IT!"</p>
+                    <p class="game-desc-p">
+                        DARE TO BREAK? YOU COULD WIN BIG! Every heart-shaped glass contains a secret surprise chit. Order over <strong>₹150</strong> or be among the <strong>first 5 pre-bookers</strong> to get your mallet pass & smash a heart to win exciting prizes!
+                    </p>
+
+                    <div class="how-to-play-grid">
+                        <div class="play-step-card">
+                            <div class="step-icon-circle"><i class="fa-solid fa-hammer"></i></div>
+                            <div>
+                                <h4>1. BREAK MY HEART</h4>
+                                <span>Carefully break the heart-shaped glass with your mallet.</span>
+                            </div>
+                        </div>
+
+                        <div class="play-step-card">
+                            <div class="step-icon-circle"><i class="fa-solid fa-heart"></i></div>
+                            <div>
+                                <h4>2. FIND THE CHIT</h4>
+                                <span>Pick the surprise chit hidden inside the heart.</span>
+                            </div>
+                        </div>
+
+                        <div class="play-step-card">
+                            <div class="step-icon-circle"><i class="fa-solid fa-gift"></i></div>
+                            <div>
+                                <h4>3. WIN EXCITING PRIZES!</h4>
+                                <span>Some chits have exclusive surprises & reward gifts for you!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-gold btn-lg" id="playGameSimBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Try "Break My Heart" Interactive Simulator
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <!-- Pre-Order & Instant UPI Payment Banner -->
         <section class="preorder-info-section">
             <div class="preorder-card">
@@ -354,7 +405,6 @@
             <h3 class="modal-title">The Grey Cantina Checkout</h3>
             <p class="modal-subtitle">Pay via UPI & receive your official Boarding Pass Email Receipt!</p>
 
-            <!-- Customer Details Input Form -->
             <div class="customer-input-box">
                 <div class="input-field-group">
                     <label for="custNameInput"><i class="fa-solid fa-user"></i> Your Name:</label>
@@ -366,7 +416,6 @@
                 </div>
             </div>
 
-            <!-- Live UPI QR Code & App Links -->
             <div class="upi-payment-section">
                 <div class="upi-qr-frame">
                     <div id="modalQrOutput" class="qr-canvas-holder"></div>
@@ -388,6 +437,37 @@
             <div class="modal-actions">
                 <button class="btn btn-gold" id="confirmPaymentBtn">
                     <i class="fa-solid fa-paper-plane"></i> Confirm Payment & Send Email
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE "BREAK MY HEART" GAME SIMULATOR MODAL -->
+    <div class="modal-overlay" id="gameModalOverlay">
+        <div class="modal-card game-sim-modal-card">
+            <button class="close-modal-btn" id="closeGameModalBtn">&times;</button>
+            <div class="modal-header-badge">
+                <i class="fa-solid fa-heart-crack"></i> INTERACTIVE GAME SIMULATOR
+            </div>
+            <h3 class="modal-title">Break My Heart Mini-Game</h3>
+            <p class="modal-subtitle">Click on any heart below to smash it with your mallet and reveal your surprise chit!</p>
+
+            <div class="hearts-interactive-grid" id="heartsGrid">
+                <!-- 12 Smashable glass hearts generated via JS -->
+            </div>
+
+            <div class="game-result-box" id="gameResultBox" style="display: none;">
+                <i class="fa-solid fa-gift prize-icon"></i>
+                <h4 id="prizeTitle">Surprise Unlocked!</h4>
+                <p id="prizeDesc">You won a Special Gift Chit!</p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="resetGameSimBtn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Hearts
+                </button>
+                <button class="btn btn-primary" id="closeGameDoneBtn">
+                    <i class="fa-solid fa-check"></i> Great!
                 </button>
             </div>
         </div>

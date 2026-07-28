@@ -200,6 +200,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
+    const gamePrizes = [
+        { title: "🎁 Free Dessert Voucher!", desc: "You won a complimentary Flan-tastic Ginnu or Arroz Con Leche!" },
+        { title: "🍹 Complimentary Welcome Drink Refill!", desc: "Enjoy a second round of Mango meets Mirchi on us!" },
+        { title: "🌮 Free Nacho Guac Portion!", desc: "Bonus side of crispy tortilla chips & fresh guacamole!" },
+        { title: "🎟️ VIP Cantina Boarding Upgrade!", desc: "Priority seating & chef's special table treat at venue!" },
+        { title: "🌶️ Mexican Spice Goodie Bag!", desc: "Exclusive spice blend sample to take home!" }
+    ];
+
     // State Variables
     let currentCategory = 'all';
     let currentDiet = 'all';
@@ -241,6 +249,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const gpayDeepLink = document.getElementById('gpayDeepLink');
     const copyUpiBtn = document.getElementById('copyUpiBtn');
     const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+
+    // Game Simulator Modal Elements
+    const gameSection = document.getElementById('gameSection');
+    const playGameSimBtn = document.getElementById('playGameSimBtn');
+    const gameModalOverlay = document.getElementById('gameModalOverlay');
+    const closeGameModalBtn = document.getElementById('closeGameModalBtn');
+    const heartsGrid = document.getElementById('heartsGrid');
+    const gameResultBox = document.getElementById('gameResultBox');
+    const prizeTitle = document.getElementById('prizeTitle');
+    const prizeDesc = document.getElementById('prizeDesc');
+    const resetGameSimBtn = document.getElementById('resetGameSimBtn');
+    const closeGameDoneBtn = document.getElementById('closeGameDoneBtn');
 
     // ----------------------------------------------------------------------
     // RENDER FUNCTIONS
@@ -394,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
         progressStatusText.textContent = `₹${totalPrice} / ₹${goal}`;
 
         if (totalPrice >= goal) {
-            progressTip.innerHTML = '<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> Surprise Game Unlocked! Show pass at venue.</span>';
+            progressTip.innerHTML = '<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> Break My Heart Game Unlocked! Show pass at venue.</span>';
         } else {
             progressTip.textContent = `Add ₹${goal - totalPrice} more to unlock the surprise game experience!`;
         }
@@ -435,6 +455,44 @@ document.addEventListener('DOMContentLoaded', () => {
     trayOverlay.addEventListener('click', closeTrayDrawer);
 
     // ----------------------------------------------------------------------
+    // BREAK MY HEART MINI-GAME SIMULATOR LOGIC
+    // ----------------------------------------------------------------------
+    function renderInteractiveHearts() {
+        heartsGrid.innerHTML = '';
+        gameResultBox.style.display = 'none';
+
+        for (let i = 1; i <= 12; i++) {
+            const heartBtn = document.createElement('button');
+            heartBtn.className = 'glass-heart-btn';
+            heartBtn.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            heartBtn.setAttribute('title', 'Click to smash with mallet!');
+
+            heartBtn.addEventListener('click', () => {
+                if (heartBtn.classList.contains('smashed')) return;
+
+                heartBtn.classList.add('smashed');
+                heartBtn.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
+
+                const randomPrize = gamePrizes[Math.floor(Math.random() * gamePrizes.length)];
+                prizeTitle.textContent = randomPrize.title;
+                prizeDesc.textContent = randomPrize.desc;
+                gameResultBox.style.display = 'block';
+            });
+
+            heartsGrid.appendChild(heartBtn);
+        }
+    }
+
+    playGameSimBtn.addEventListener('click', () => {
+        renderInteractiveHearts();
+        gameModalOverlay.classList.add('active');
+    });
+
+    closeGameModalBtn.addEventListener('click', () => { gameModalOverlay.classList.remove('active'); });
+    closeGameDoneBtn.addEventListener('click', () => { gameModalOverlay.classList.remove('active'); });
+    resetGameSimBtn.addEventListener('click', renderInteractiveHearts);
+
+    // ----------------------------------------------------------------------
     // PRE-ORDER & INSTANT UPI PAYMENT & EMAIL RECEIPT MODAL
     // ----------------------------------------------------------------------
     const orderChannel = window.BroadcastChannel ? new BroadcastChannel('cantina_orders_channel') : null;
@@ -446,15 +504,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         const gameUnlocked = totalPrice >= 150;
 
-        // Generate real UPI URL: upi://pay?pa=8792404157@ybl&pn=The+Grey+Cantina&am=TOTAL&cu=INR&tn=ORDER_ID
         const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('PreOrder ' + orderId)}`;
 
-        // Set GPay / PhonePe deep link URL
         if (gpayDeepLink) {
             gpayDeepLink.setAttribute('href', upiUri);
         }
 
-        // Render UPI QR Code using QRCode.js
         if (window.QRCode) {
             new QRCode(modalQrOutput, {
                 text: upiUri,
@@ -471,14 +526,13 @@ document.addEventListener('DOMContentLoaded', () => {
         modalPassDetails.innerHTML = `
             <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Ticket ID: ${orderId}</div>
             <div>Amount Payable via UPI: <strong style="color: var(--gold-primary); font-size:1.1rem;">₹${totalPrice}</strong></div>
-            ${gameUnlocked ? '<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Surprise Game Reward Unlocked!</div>' : ''}
+            ${gameUnlocked ? '<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Break My Heart Game Reward Unlocked!</div>' : ''}
             <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem;"><i class="fa-solid fa-envelope-circle-check"></i> Email Receipt will be sent to the email provided above.</div>
         `;
 
         qrModalOverlay.classList.add('active');
     }
 
-    // Confirm Payment & Submit Order
     confirmPaymentBtn.addEventListener('click', () => {
         const name = custNameInput.value.trim() || 'Passenger Guest';
         const email = custEmailInput.value.trim() || 'swapnithagowda@gmail.com';
@@ -501,7 +555,6 @@ document.addEventListener('DOMContentLoaded', () => {
             isNew: true
         };
 
-        // Save order to localStorage
         try {
             const existingOrders = JSON.parse(localStorage.getItem('cantina_orders') || '[]');
             existingOrders.unshift(orderData);
@@ -510,13 +563,12 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('LocalStorage error:', e);
         }
 
-        // Send order & email notification request via API
         fetch('/api/orders', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(orderData)
         }).then(res => res.json()).then(data => {
-            console.log('Order & Email receipt request synced to server:', data);
+            console.log('Order synced to server:', data);
         }).catch(err => {
             console.warn('Server offline, fallback to local storage');
         });
@@ -532,7 +584,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderMenu();
     });
 
-    // Copy UPI ID button
     copyUpiBtn.addEventListener('click', () => {
         navigator.clipboard.writeText(UPI_ID).then(() => {
             copyUpiBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
