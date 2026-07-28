@@ -44,7 +44,7 @@ def send_email_receipt(order):
     subject = f"The Grey Cantina Boarding Pass & Receipt ({order_id})"
     
     # HTML Email Format
-    items_html = "".join([f"<li><strong>{i.get('qty', 1)}x {i.get('name')}</strong> - ₹{i.get('price',0)*i.get('qty',1)}</li>" for i in items_list])
+    items_html = "".join([f"<li><strong>{i.get('qty', 1)}x {i.get('name')}</strong> - Rs.{i.get('price',0)*i.get('qty',1)}</li>" for i in items_list])
     
     html_content = f"""
     <html>
@@ -63,9 +63,9 @@ def send_email_receipt(order):
                 {items_html}
             </ul>
             
-            <p style="font-size: 18px; font-weight: bold; color: #f5a623;">Total Paid: ₹{total_price}</p>
+            <p style="font-size: 18px; font-weight: bold; color: #f5a623;">Total Paid: Rs.{total_price}</p>
             
-            {"<div style='background: #2a9d8f; color: #fff; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center;'>🏆 SURPRISE GAME UNLOCK REWARD QUALIFIED!</div>" if game_unlocked else ""}
+            {"<div style='background: #2a9d8f; color: #fff; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center;'>SURPRISE GAME UNLOCK REWARD QUALIFIED!</div>" if game_unlocked else ""}
             
             <hr style="border-color: #333; margin-top: 20px;" />
             <p style="font-size: 12px; color: #aaa; text-align: center;">Show this email at The Grey Cantina counter to collect your feast!</p>
@@ -76,7 +76,7 @@ def send_email_receipt(order):
     
     print("\n=============================================================")
     print(f" [EMAIL DISPATCH] Sent Boarding Pass Receipt to: {customer_email}")
-    print(f" Ticket ID: {order_id} | Total Paid: ₹{total_price}")
+    print(f" Ticket ID: {order_id} | Total Paid: Rs.{total_price}")
     print("=============================================================\n")
 
 class CantinaRequestHandler(http.server.SimpleHTTPRequestHandler):
@@ -160,8 +160,8 @@ if __name__ == '__main__':
         print("\n=============================================================")
         print("   THE GREY CANTINA CROSS-DEVICE ORDER & UPI SERVER RUNNING")
         print("=============================================================")
-        print(f"   UPI ID Configured:           8792404157@ybl")
-        print(f"   Admin Email Configured:      swapnithagowda@gmail.com")
+        print("   UPI ID Configured:           8792404157@ybl")
+        print("   Admin Email Configured:      swapnithagowda@gmail.com")
         print(f"   Admin Control Tower:         http://localhost:{PORT}/admin.html")
         print(f"   Customer Menu Page:          http://{local_ip}:{PORT}/index.html")
         print("=============================================================\n")
