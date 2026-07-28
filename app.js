@@ -205,6 +205,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentDiet = 'all';
     let tray = [];
 
+    const UPI_ID = '8792404157@ybl';
+
     // DOM Elements
     const beverageGrid = document.getElementById('beverageGrid');
     const startersGrid = document.getElementById('startersGrid');
@@ -233,7 +235,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalQrOutput = document.getElementById('modalQrOutput');
     const modalPassDetails = document.getElementById('modalPassDetails');
     const generateQrBtn = document.getElementById('generateQrBtn');
-    const printMenuBtn = document.getElementById('printMenuBtn');
+
+    const custNameInput = document.getElementById('custNameInput');
+    const custEmailInput = document.getElementById('custEmailInput');
+    const gpayDeepLink = document.getElementById('gpayDeepLink');
+    const copyUpiBtn = document.getElementById('copyUpiBtn');
+    const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
 
     // ----------------------------------------------------------------------
     // RENDER FUNCTIONS
@@ -341,21 +348,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ----------------------------------------------------------------------
     // TRAY BASKET & CALCULATION LOGIC
-    // ----------------------------------------------------------------------
     window.addToTray = function(itemId) {
         const item = menuItems.find(i => i.id === itemId);
         if (!item) return;
 
         const existing = tray.find(t => t.id === item.id);
-        if (existing) {
-            existing.qty += 1;
-        } else {
-            tray.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-        }
+        if (existing) { existing.qty += 1; }
+        else { tray.push({ id: item.id, name: item.name, price: item.price, qty: 1 }); }
         updateTrayUI();
-        renderMenu(); // Re-render for quick-add buttons
+        renderMenu();
     };
 
     window.addComboToTray = function(comboId) {
@@ -363,11 +365,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!combo) return;
 
         const existing = tray.find(t => t.id === combo.id);
-        if (existing) {
-            existing.qty += 1;
-        } else {
-            tray.push({ id: combo.id, name: combo.name, price: combo.price, qty: 1 });
-        }
+        if (existing) { existing.qty += 1; }
+        else { tray.push({ id: combo.id, name: combo.name, price: combo.price, qty: 1 }); }
         updateTrayUI();
         renderMenu();
     };
@@ -377,9 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (index === -1) return;
 
         tray[index].qty += delta;
-        if (tray[index].qty <= 0) {
-            tray.splice(index, 1);
-        }
+        if (tray[index].qty <= 0) { tray.splice(index, 1); }
         updateTrayUI();
         renderMenu();
     };
@@ -438,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
     trayOverlay.addEventListener('click', closeTrayDrawer);
 
     // ----------------------------------------------------------------------
-    // PRE-ORDER QR CODE GENERATOR & ADMIN DISPATCH
+    // PRE-ORDER & INSTANT UPI PAYMENT & EMAIL RECEIPT MODAL
     // ----------------------------------------------------------------------
     const orderChannel = window.BroadcastChannel ? new BroadcastChannel('cantina_orders_channel') : null;
 
@@ -449,11 +446,53 @@ document.addEventListener('DOMContentLoaded', () => {
         const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         const gameUnlocked = totalPrice >= 150;
 
-        // Create order object to sync with Admin Control Tower
+        // Generate real UPI URL: upi://pay?pa=8792404157@ybl&pn=The+Grey+Cantina&am=TOTAL&cu=INR&tn=ORDER_ID
+        const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('PreOrder ' + orderId)}`;
+
+        // Set GPay / PhonePe deep link URL
+        if (gpayDeepLink) {
+            gpayDeepLink.setAttribute('href', upiUri);
+        }
+
+        // Render UPI QR Code using QRCode.js
+        if (window.QRCode) {
+            new QRCode(modalQrOutput, {
+                text: upiUri,
+                width: 170,
+                height: 170,
+                colorDark : "#0f1117",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        } else {
+            modalQrOutput.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(upiUri)}" alt="UPI Payment QR">`;
+        }
+
+        modalPassDetails.innerHTML = `
+            <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Ticket ID: ${orderId}</div>
+            <div>Amount Payable via UPI: <strong style="color: var(--gold-primary); font-size:1.1rem;">₹${totalPrice}</strong></div>
+            ${gameUnlocked ? '<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Surprise Game Reward Unlocked!</div>' : ''}
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem;"><i class="fa-solid fa-envelope-circle-check"></i> Email Receipt will be sent to the email provided above.</div>
+        `;
+
+        qrModalOverlay.classList.add('active');
+    }
+
+    // Confirm Payment & Submit Order
+    confirmPaymentBtn.addEventListener('click', () => {
+        const name = custNameInput.value.trim() || 'Passenger Guest';
+        const email = custEmailInput.value.trim() || 'swapnithagowda@gmail.com';
+
+        const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
+        const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const gameUnlocked = totalPrice >= 150;
+
         const orderData = {
             id: orderId,
             timestamp: timestamp,
-            customerName: `Passenger Guest`,
+            customerName: name,
+            customerEmail: email,
             passType: 'VIP Cantina Pass',
             items: tray.length > 0 ? [...tray] : [{ id: 'bev-welcome', name: 'Welcome Drink (Complimentary)', price: 0, qty: 1 }],
             total: totalPrice,
@@ -471,61 +510,35 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('LocalStorage error:', e);
         }
 
-        // Send order via API to server for cross-device syncing (mobile phone -> admin laptop)
+        // Send order & email notification request via API
         fetch('/api/orders', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(orderData)
         }).then(res => res.json()).then(data => {
-            console.log('Order synced to server:', data);
+            console.log('Order & Email receipt request synced to server:', data);
         }).catch(err => {
-            console.warn('Local server API offline, fallback to browser BroadcastChannel');
+            console.warn('Server offline, fallback to local storage');
         });
 
-        // Broadcast live event to open Admin Dashboard tabs
         if (orderChannel) {
             orderChannel.postMessage({ type: 'NEW_ORDER', order: orderData });
         }
 
-        let passContent = `THE GREY CANTINA - PRE-ORDER PASS\n`;
-        passContent += `Order ID: ${orderId}\n`;
-        passContent += `Time: ${timestamp}\n`;
-        passContent += `-------------------------\n`;
-        
-        if (tray.length === 0) {
-            passContent += `1x Welcome Drink (Complimentary)\n`;
-        } else {
-            tray.forEach(i => {
-                passContent += `${i.qty}x ${i.name} = Rs.${i.price * i.qty}\n`;
-            });
-        }
-        passContent += `-------------------------\n`;
-        passContent += `Total: Rs.${totalPrice}\n`;
-        if (gameUnlocked) {
-            passContent += `GAME REWARD: UNLOCKED! 🎮\n`;
-        }
+        alert(`🎉 Payment & Order Confirmed for ${name}!\n\nTicket ID: ${orderId}\nTotal: ₹${totalPrice}\n\nAn official Boarding Pass & Email Receipt is being sent to: ${email}`);
+        qrModalOverlay.classList.remove('active');
+        tray = [];
+        updateTrayUI();
+        renderMenu();
+    });
 
-        if (window.QRCode) {
-            new QRCode(modalQrOutput, {
-                text: passContent,
-                width: 160,
-                height: 160,
-                colorDark : "#0f1117",
-                colorLight : "#ffffff"
-            });
-        } else {
-            modalQrOutput.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(passContent)}" alt="QR Pass">`;
-        }
-
-        modalPassDetails.innerHTML = `
-            <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Pass ID: ${orderId} (${timestamp})</div>
-            <div>Total Order Value: <strong>₹${totalPrice}</strong></div>
-            ${gameUnlocked ? '<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Surprise Game Reward Unlocked!</div>' : ''}
-            <div style="font-size: 0.78rem; color: #2a9d8f; margin-top: 0.5rem; font-weight: bold;"><i class="fa-solid fa-paper-plane"></i> Sent to Admin Control Tower live!</div>
-        `;
-
-        qrModalOverlay.classList.add('active');
-    }
+    // Copy UPI ID button
+    copyUpiBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(UPI_ID).then(() => {
+            copyUpiBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            setTimeout(() => { copyUpiBtn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy'; }, 2000);
+        });
+    });
 
     generateQrBtn.addEventListener('click', generatePreorderPass);
     checkoutPreorderBtn.addEventListener('click', () => {
@@ -534,26 +547,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     closeQrModalBtn.addEventListener('click', () => { qrModalOverlay.classList.remove('active'); });
-    document.getElementById('confirmDoneBtn').addEventListener('click', () => { qrModalOverlay.classList.remove('active'); });
-
-    document.getElementById('downloadPassBtn').addEventListener('click', () => {
-        alert('Your Boarding Pass details have been formatted! You can take a screenshot or present the screen at the event counter.');
-    });
-
-    const preorderQrCanvas = document.getElementById('preorderQrCanvas');
-    if (preorderQrCanvas) {
-        if (window.QRCode) {
-            new QRCode(preorderQrCanvas, {
-                text: "https://thegreycantina.potluck/preorder",
-                width: 140,
-                height: 140,
-                colorDark : "#0f1117",
-                colorLight : "#ffffff"
-            });
-        } else {
-            preorderQrCanvas.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://thegreycantina.potluck/preorder" alt="Pre-order QR">`;
-        }
-    }
 
     // Filter Listeners
     categoryTabs.forEach(tab => {
@@ -575,8 +568,6 @@ document.addEventListener('DOMContentLoaded', () => {
             renderMenu();
         });
     });
-
-    printMenuBtn.addEventListener('click', () => { window.print(); });
 
     // Initial Execution
     renderMenu();

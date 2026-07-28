@@ -163,24 +163,18 @@
     <!-- Main Menu Content -->
     <main class="menu-main-content container">
 
-        <!-- ===================================================================
-             1. DUBAI INTERNATIONAL AIRPORT (DXB) SECTION (Welcome Drinks)
-             =================================================================== -->
+        <!-- DUBAI INTERNATIONAL AIRPORT (DXB) SECTION -->
         <section class="menu-group-section airport-section dxb-airport-bg" id="beveragesSection">
-            <!-- Dubai Airport Background Watermark Graphics -->
             <div class="airport-bg-watermark dxb-watermark">
                 <div class="airport-code-large">DXB</div>
                 <div class="airport-skyline-svg">
                     <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
-                        <!-- Burj Khalifa & Dubai Skyline Silhouette -->
                         <path fill="currentColor" opacity="0.08" d="M0,200 L0,180 L40,180 L40,160 L60,160 L60,200 L120,200 L120,140 L150,140 L150,110 L160,110 L160,50 L163,50 L163,10 L167,10 L167,50 L170,50 L170,110 L180,110 L180,140 L210,140 L210,200 L280,200 L280,150 L310,130 L340,150 L340,200 L400,200 L400,120 L430,100 L460,120 L460,200 L550,200 L550,140 L580,140 L580,200 L650,200 L650,160 L700,160 L700,200 L760,200 L760,130 L800,130 L800,200 L870,200 L870,150 L920,150 L920,200 L1000,200 Z" />
-                        <!-- Airport Radar & Airplane Curve -->
                         <path fill="none" stroke="currentColor" stroke-dasharray="8,8" stroke-width="2" opacity="0.15" d="M50,180 Q300,20 600,100 T950,50" />
                     </svg>
                 </div>
             </div>
 
-            <!-- Dubai Gate Board Header -->
             <div class="airport-gate-board dxb-board">
                 <div class="gate-info-left">
                     <span class="gate-code-pill"><i class="fa-solid fa-plane-arrival"></i> TRANSIT HUB: DXB</span>
@@ -193,29 +187,21 @@
                 </div>
             </div>
 
-            <div class="menu-cards-grid" id="beverageGrid">
-                <!-- Injected via JS -->
-            </div>
+            <div class="menu-cards-grid" id="beverageGrid"></div>
         </section>
 
-        <!-- ===================================================================
-             2. BENITO JUÁREZ INTERNATIONAL AIRPORT (MEX) MEXICO CITY SECTION
-             =================================================================== -->
+        <!-- BENITO JUÁREZ INTERNATIONAL AIRPORT (MEX) SECTION -->
         <section class="menu-group-section airport-section mex-airport-bg" id="mexicoSection">
-            <!-- Mexico City Airport Background Watermark Graphics -->
             <div class="airport-bg-watermark mex-watermark">
                 <div class="airport-code-large">MEX</div>
                 <div class="airport-skyline-svg">
                     <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
-                        <!-- Chichen Itza Pyramid & Mexico City Airport Skyline Silhouette -->
                         <path fill="currentColor" opacity="0.08" d="M0,200 L0,180 L50,180 L50,200 L120,200 L140,180 L160,180 L180,160 L200,160 L220,140 L240,140 L260,120 L300,120 L320,140 L340,140 L360,160 L380,160 L400,180 L420,180 L440,200 L550,200 L550,150 L600,130 L650,150 L650,200 L720,200 L740,170 L780,170 L800,200 L880,200 L880,140 L940,140 L940,200 L1000,200 Z" />
-                        <!-- Cacti & Sombrero silhouettes on sides -->
                         <path fill="currentColor" opacity="0.12" d="M30,200 L30,150 L20,150 L20,130 L30,130 L30,110 L40,110 L40,130 L50,130 L50,150 L40,150 L40,200 Z M950,200 L950,140 L940,140 L940,120 L950,120 L950,100 L960,100 L960,120 L970,120 L970,140 L960,140 L960,200 Z" />
                     </svg>
                 </div>
             </div>
 
-            <!-- Mexico City Gate Board Header -->
             <div class="airport-gate-board mex-board">
                 <div class="gate-info-left">
                     <span class="gate-code-pill mex-pill"><i class="fa-solid fa-location-dot"></i> DESTINATION HUB: MEX</span>
@@ -228,28 +214,19 @@
                 </div>
             </div>
 
-            <!-- Starters -->
             <div class="menu-sub-category">
                 <h3 class="sub-cat-title"><i class="fa-solid fa-pepper-hot"></i> Starters & Appetizers</h3>
-                <div class="menu-cards-grid" id="startersGrid">
-                    <!-- Injected via JS -->
-                </div>
+                <div class="menu-cards-grid" id="startersGrid"></div>
             </div>
 
-            <!-- Mains -->
             <div class="menu-sub-category">
                 <h3 class="sub-cat-title"><i class="fa-solid fa-utensils"></i> Main Courses</h3>
-                <div class="menu-cards-grid" id="mainsGrid">
-                    <!-- Injected via JS -->
-                </div>
+                <div class="menu-cards-grid" id="mainsGrid"></div>
             </div>
 
-            <!-- Desserts -->
             <div class="menu-sub-category">
                 <h3 class="sub-cat-title"><i class="fa-solid fa-cookie-bite"></i> Desserts & Sweet Endings</h3>
-                <div class="menu-cards-grid" id="dessertsGrid">
-                    <!-- Injected via JS -->
-                </div>
+                <div class="menu-cards-grid" id="dessertsGrid"></div>
             </div>
         </section>
 
@@ -265,32 +242,30 @@
                 </div>
             </div>
 
-            <div class="combo-seals-grid" id="comboGrid">
-                <!-- Injected via JS -->
-            </div>
+            <div class="combo-seals-grid" id="comboGrid"></div>
         </section>
 
-        <!-- Pre-Order Banner -->
+        <!-- Pre-Order & Instant UPI Payment Banner -->
         <section class="preorder-info-section">
             <div class="preorder-card">
                 <div class="qr-col">
                     <div class="qr-frame">
                         <div id="preorderQrCanvas" class="qr-canvas-box"></div>
-                        <span class="qr-label">Scan here to pre-order</span>
+                        <span class="qr-label">UPI ID: 8792404157@ybl</span>
                     </div>
                 </div>
                 <div class="info-col">
-                    <h3 class="preorder-title">Pre-Order & Unlock Special Perks!</h3>
+                    <h3 class="preorder-title">Pre-Order, Pay via UPI & Receive Email Receipt!</h3>
                     <p class="preorder-desc">
-                        Be among the <strong>first 5 to pre-book</strong> or order over <strong>₹150</strong> to unlock a surprise game experience at the venue!
+                        Instant UPI Payment via Google Pay, PhonePe, Paytm, BHIM, or CRED. Automated Email Ticket sent to your inbox!
                     </p>
                     <div class="preorder-steps">
-                        <div class="step-item"><span class="step-num">1</span> Pick your favorite items or combo</div>
-                        <div class="step-item"><span class="step-num">2</span> Open your Tray to generate your QR Pass</div>
-                        <div class="step-item"><span class="step-num">3</span> Show your QR code at the counter!</div>
+                        <div class="step-item"><span class="step-num">1</span> Pick items & enter your Email address</div>
+                        <div class="step-item"><span class="step-num">2</span> Scan UPI QR Code or tap to pay</div>
+                        <div class="step-item"><span class="step-num">3</span> Receive Boarding Pass & Email Receipt</div>
                     </div>
                     <button class="btn btn-gold btn-lg" id="generateQrBtn">
-                        <i class="fa-solid fa-qrcode"></i> Generate Pre-Order QR Pass
+                        <i class="fa-solid fa-qrcode"></i> Pre-Order & Pay via UPI
                     </button>
                 </div>
             </div>
@@ -364,37 +339,61 @@
             </div>
 
             <button class="btn btn-gold btn-block btn-lg" id="checkoutPreorderBtn">
-                <i class="fa-solid fa-qrcode"></i> Generate Pre-Order Ticket
+                <i class="fa-solid fa-qrcode"></i> Pay via UPI & Get Email Receipt
             </button>
         </div>
     </aside>
 
-    <!-- QR Code / Order Confirmation Modal -->
+    <!-- UPI PAYMENT & EMAIL RECEIPT MODAL -->
     <div class="modal-overlay" id="qrModalOverlay">
-        <div class="modal-card">
+        <div class="modal-card payment-modal-card">
             <button class="close-modal-btn" id="closeQrModalBtn">&times;</button>
             <div class="modal-header-badge">
-                <i class="fa-solid fa-plane"></i> BOARDING PASS & PRE-ORDER
+                <i class="fa-solid fa-qrcode"></i> INSTANT UPI PAYMENT & EMAIL RECEIPT
             </div>
-            <h3 class="modal-title">The Grey Cantina Pre-Order Pass</h3>
-            <p class="modal-subtitle">Present this QR code at the counter to claim your order!</p>
+            <h3 class="modal-title">The Grey Cantina Checkout</h3>
+            <p class="modal-subtitle">Pay via UPI & receive your official Boarding Pass Email Receipt!</p>
 
-            <div class="modal-qr-container">
-                <div id="modalQrOutput" class="qr-canvas-holder"></div>
-                <div class="pass-details" id="modalPassDetails"></div>
+            <!-- Customer Details Input Form -->
+            <div class="customer-input-box">
+                <div class="input-field-group">
+                    <label for="custNameInput"><i class="fa-solid fa-user"></i> Your Name:</label>
+                    <input type="text" id="custNameInput" class="cantina-input" placeholder="e.g. Rahul / Swapnitha" required>
+                </div>
+                <div class="input-field-group">
+                    <label for="custEmailInput"><i class="fa-solid fa-envelope"></i> Email for Receipt:</label>
+                    <input type="email" id="custEmailInput" class="cantina-input" placeholder="e.g. name@gmail.com" required>
+                </div>
             </div>
+
+            <!-- Live UPI QR Code & App Links -->
+            <div class="upi-payment-section">
+                <div class="upi-qr-frame">
+                    <div id="modalQrOutput" class="qr-canvas-holder"></div>
+                    <div class="upi-id-badge">
+                        <span>UPI ID: <strong id="upiIdDisplay">8792404157@ybl</strong></span>
+                        <button class="copy-upi-btn" id="copyUpiBtn" title="Copy UPI ID"><i class="fa-solid fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+
+                <div class="upi-app-buttons">
+                    <a id="gpayDeepLink" href="#" class="upi-app-btn gpay-btn" target="_blank">
+                        <i class="fa-brands fa-google-pay"></i> Pay via GPay / PhonePe / UPI
+                    </a>
+                </div>
+            </div>
+
+            <div class="pass-details" id="modalPassDetails"></div>
 
             <div class="modal-actions">
-                <button class="btn btn-outline" id="downloadPassBtn">
-                    <i class="fa-solid fa-download"></i> Save Ticket Info
-                </button>
-                <button class="btn btn-primary" id="confirmDoneBtn">
-                    <i class="fa-solid fa-check"></i> Done
+                <button class="btn btn-gold" id="confirmPaymentBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Confirm Payment & Send Email
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- QRCode JS Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="app.js"></script>
 </body>
