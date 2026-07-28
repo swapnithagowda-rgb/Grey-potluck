@@ -547,8 +547,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     confirmPaymentBtn.addEventListener('click', () => {
-        const name = custNameInput.value.trim() || 'Passenger Guest';
-        const email = custEmailInput.value.trim() || 'swapnithagowda@gmail.com';
+        const name = (custNameInput && custNameInput.value.trim()) || 'Guest Customer';
+        const email = (custEmailInput && custEmailInput.value.trim()) || 'swapnithagowda@gmail.com';
 
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
         const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -595,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
             orderChannel.postMessage({ type: 'NEW_ORDER', order: orderData });
         }
 
-        alert(`🎉 Payment & Order Confirmed for ${name}!\n\nTicket ID: ${orderId}\nTotal: ₹${totalPrice}\n\nAn official Boarding Pass & Email Receipt is being sent to: ${email}`);
+        alert(`🎉 Payment & Order Confirmed!\n\nTicket ID: ${orderId}\nTotal: ₹${totalPrice}\n\nYour order has been sent to the Admin Control Tower!`);
         qrModalOverlay.classList.remove('active');
         tray = [];
         updateTrayUI();

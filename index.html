@@ -395,27 +395,17 @@
         </div>
     </aside>
 
-    <!-- UPI PAYMENT & EMAIL RECEIPT MODAL -->
+    <!-- SIMPLIFIED UPI PAYMENT MODAL -->
     <div class="modal-overlay" id="qrModalOverlay">
         <div class="modal-card payment-modal-card">
             <button class="close-modal-btn" id="closeQrModalBtn">&times;</button>
             <div class="modal-header-badge">
-                <i class="fa-solid fa-qrcode"></i> INSTANT UPI PAYMENT & EMAIL RECEIPT
+                <i class="fa-solid fa-qrcode"></i> INSTANT UPI PAYMENT
             </div>
-            <h3 class="modal-title">The Grey Cantina Checkout</h3>
-            <p class="modal-subtitle">Pay via UPI & receive your official Boarding Pass Email Receipt!</p>
+            <h3 class="modal-title">Scan & Pay via UPI</h3>
+            <p class="modal-subtitle">Use GPay, PhonePe, Paytm, or BHIM to pay</p>
 
-            <div class="customer-input-box">
-                <div class="input-field-group">
-                    <label for="custNameInput"><i class="fa-solid fa-user"></i> Your Name:</label>
-                    <input type="text" id="custNameInput" class="cantina-input" placeholder="e.g. Rahul / Anusha" required>
-                </div>
-                <div class="input-field-group">
-                    <label for="custEmailInput"><i class="fa-solid fa-envelope"></i> Email for Receipt:</label>
-                    <input type="email" id="custEmailInput" class="cantina-input" placeholder="e.g. name@gmail.com" required>
-                </div>
-            </div>
-
+            <!-- Live UPI QR Code & ID -->
             <div class="upi-payment-section">
                 <div class="upi-qr-frame">
                     <div id="modalQrOutput" class="qr-canvas-holder"></div>
@@ -424,19 +414,13 @@
                         <button class="copy-upi-btn" id="copyUpiBtn" title="Copy UPI ID"><i class="fa-solid fa-copy"></i> Copy</button>
                     </div>
                 </div>
-
-                <div class="upi-app-buttons">
-                    <a id="gpayDeepLink" href="#" class="upi-app-btn gpay-btn" target="_blank">
-                        <i class="fa-brands fa-google-pay"></i> Pay via GPay / PhonePe / UPI
-                    </a>
-                </div>
             </div>
 
             <div class="pass-details" id="modalPassDetails"></div>
 
             <div class="modal-actions">
-                <button class="btn btn-gold" id="confirmPaymentBtn">
-                    <i class="fa-solid fa-paper-plane"></i> Confirm Payment & Send Email
+                <button class="btn btn-gold btn-block" id="confirmPaymentBtn">
+                    <i class="fa-solid fa-check-circle"></i> Done / Placed Order
                 </button>
             </div>
         </div>
