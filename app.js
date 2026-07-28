@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyUpiBtn = document.getElementById('copyUpiBtn');
     const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
 
-    // Game Simulator Modal Elements
+    // Game Simulator Modal Elements (Optional on customer page)
     const playGameSimBtn = document.getElementById('playGameSimBtn');
     const gameModalOverlay = document.getElementById('gameModalOverlay');
     const closeGameModalBtn = document.getElementById('closeGameModalBtn');
@@ -345,6 +345,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderMenu() {
+        if (!beverageGrid || !startersGrid || !mainsGrid || !dessertsGrid) return;
+
         const filtered = menuItems.filter(item => {
             const matchesCategory = currentCategory === 'all' || item.category === currentCategory || (currentCategory === 'combo');
             const matchesDiet = currentDiet === 'all' || item.diet === currentDiet;
@@ -361,11 +363,14 @@ document.addEventListener('DOMContentLoaded', () => {
         mainsGrid.innerHTML = mains.map(createDishCardHTML).join('');
         dessertsGrid.innerHTML = desserts.map(createDishCardHTML).join('');
 
-        if (currentCategory === 'all' || currentCategory === 'combo') {
-            comboGrid.innerHTML = comboOffers.map(createComboCardHTML).join('');
-            document.getElementById('combosSection').style.display = 'block';
-        } else {
-            document.getElementById('combosSection').style.display = 'none';
+        const combosSection = document.getElementById('combosSection');
+        if (combosSection) {
+            if (currentCategory === 'all' || currentCategory === 'combo') {
+                comboGrid.innerHTML = comboOffers.map(createComboCardHTML).join('');
+                combosSection.style.display = 'block';
+            } else {
+                combosSection.style.display = 'none';
+            }
         }
     }
 
@@ -403,6 +408,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function updateTrayUI() {
+        if (!trayCountBadge || !trayTotalAmount) return;
+
         const totalItemsCount = tray.reduce((sum, i) => sum + i.qty, 0);
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
@@ -411,60 +418,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const goal = 150;
         const percent = Math.min(100, Math.round((totalPrice / goal) * 100));
-        progressBarFill.style.width = `${percent}%`;
-        progressStatusText.textContent = `₹${totalPrice} / ₹${goal}`;
+        if (progressBarFill) progressBarFill.style.width = `${percent}%`;
+        if (progressStatusText) progressStatusText.textContent = `₹${totalPrice} / ₹${goal}`;
 
-        if (totalPrice >= goal) {
-            if (claimedWinnersCount < MAX_LUCKY_WINNERS) {
-                progressTip.innerHTML = `<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> You are Lucky Winner #${claimedWinnersCount + 1} of 12! Game Pass Unlocked!</span>`;
+        if (progressTip) {
+            if (totalPrice >= goal) {
+                if (claimedWinnersCount < MAX_LUCKY_WINNERS) {
+                    progressTip.innerHTML = `<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> You are Lucky Winner #${claimedWinnersCount + 1} of 12! Game Pass Unlocked!</span>`;
+                } else {
+                    progressTip.innerHTML = '<span style="color: var(--gold-primary); font-weight: bold;"><i class="fa-solid fa-heart-crack"></i> 12 Lucky Winners Claimed! Better Luck Next Time!</span>';
+                }
             } else {
-                progressTip.innerHTML = '<span style="color: var(--gold-primary); font-weight: bold;"><i class="fa-solid fa-heart-crack"></i> 12 Lucky Winners Claimed! Better Luck Next Time!</span>';
+                progressTip.textContent = `Add ₹${goal - totalPrice} more to enter 12 Lucky Winners game!`;
             }
-        } else {
-            progressTip.textContent = `Add ₹${goal - totalPrice} more to enter the 12 Lucky Winners game!`;
         }
 
         if (tray.length === 0) {
-            emptyTrayMsg.style.display = 'block';
-            trayItemsList.innerHTML = '';
+            if (emptyTrayMsg) emptyTrayMsg.style.display = 'block';
+            if (trayItemsList) trayItemsList.innerHTML = '';
         } else {
-            emptyTrayMsg.style.display = 'none';
-            trayItemsList.innerHTML = tray.map(item => `
-                <div class="tray-item-row">
-                    <div class="tray-item-info">
-                        <h4>${item.name}</h4>
-                        <span>₹${item.price * item.qty} (₹${item.price} each)</span>
+            if (emptyTrayMsg) emptyTrayMsg.style.display = 'none';
+            if (trayItemsList) {
+                trayItemsList.innerHTML = tray.map(item => `
+                    <div class="tray-item-row">
+                        <div class="tray-item-info">
+                            <h4>${item.name}</h4>
+                            <span>₹${item.price * item.qty} (₹${item.price} each)</span>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="changeTrayQty('${item.id}', -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeTrayQty('${item.id}', 1)">+</button>
+                        </div>
                     </div>
-                    <div class="qty-controls">
-                        <button class="qty-btn" onclick="changeTrayQty('${item.id}', -1)">-</button>
-                        <span>${item.qty}</span>
-                        <button class="qty-btn" onclick="changeTrayQty('${item.id}', 1)">+</button>
-                    </div>
-                </div>
-            `).join('');
+                `).join('');
+            }
         }
     }
 
     function openTrayDrawer() {
-        trayDrawer.classList.add('active');
-        trayOverlay.classList.add('active');
+        if (trayDrawer) trayDrawer.classList.add('active');
+        if (trayOverlay) trayOverlay.classList.add('active');
     }
 
     function closeTrayDrawer() {
-        trayDrawer.classList.remove('active');
-        trayOverlay.classList.remove('active');
+        if (trayDrawer) trayDrawer.classList.remove('active');
+        if (trayOverlay) trayOverlay.classList.remove('active');
     }
 
-    openTrayBtn.addEventListener('click', openTrayDrawer);
-    closeTrayBtn.addEventListener('click', closeTrayDrawer);
-    trayOverlay.addEventListener('click', closeTrayDrawer);
+    if (openTrayBtn) openTrayBtn.addEventListener('click', openTrayDrawer);
+    if (closeTrayBtn) closeTrayBtn.addEventListener('click', closeTrayDrawer);
+    if (trayOverlay) trayOverlay.addEventListener('click', closeTrayDrawer);
 
     // ----------------------------------------------------------------------
-    // BREAK MY HEART MINI-GAME SIMULATOR (12 LUCKY WINNERS RULE)
+    // BREAK MY HEART MINI-GAME SIMULATOR (SAFE NULL CHECKS)
     // ----------------------------------------------------------------------
     function renderInteractiveHearts() {
+        if (!heartsGrid) return;
         heartsGrid.innerHTML = '';
-        gameResultBox.style.display = 'none';
+        if (gameResultBox) gameResultBox.style.display = 'none';
 
         for (let i = 1; i <= 12; i++) {
             const heartBtn = document.createElement('button');
@@ -483,13 +495,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
 
                     const randomPrize = gamePrizes[Math.floor(Math.random() * gamePrizes.length)];
-                    prizeTitle.innerHTML = `<span style="color: var(--gold-primary);">Lucky Winner #${claimedWinnersCount} of 12! 🎉</span><br>${randomPrize.title}`;
-                    prizeDesc.textContent = randomPrize.desc;
+                    if (prizeTitle) prizeTitle.innerHTML = `<span style="color: var(--gold-primary);">Lucky Winner #${claimedWinnersCount} of 12! 🎉</span><br>${randomPrize.title}`;
+                    if (prizeDesc) prizeDesc.textContent = randomPrize.desc;
                 } else {
-                    prizeTitle.innerHTML = '<span style="color: var(--mexican-red);">Better Luck Next Time! 🍀</span>';
-                    prizeDesc.textContent = 'All 12 lucky surprise chits have been claimed for today! Thank you for playing Break My Heart at The Grey Cantina.';
+                    if (prizeTitle) prizeTitle.innerHTML = '<span style="color: var(--mexican-red);">Better Luck Next Time! 🍀</span>';
+                    if (prizeDesc) prizeDesc.textContent = 'All 12 lucky surprise chits have been claimed for today!';
                 }
-                gameResultBox.style.display = 'block';
+                if (gameResultBox) gameResultBox.style.display = 'block';
                 updateTrayUI();
             });
 
@@ -497,21 +509,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    playGameSimBtn.addEventListener('click', () => {
-        renderInteractiveHearts();
-        gameModalOverlay.classList.add('active');
-    });
+    if (playGameSimBtn) {
+        playGameSimBtn.addEventListener('click', () => {
+            renderInteractiveHearts();
+            if (gameModalOverlay) gameModalOverlay.classList.add('active');
+        });
+    }
 
-    closeGameModalBtn.addEventListener('click', () => { gameModalOverlay.classList.remove('active'); });
-    closeGameDoneBtn.addEventListener('click', () => { gameModalOverlay.classList.remove('active'); });
-    resetGameSimBtn.addEventListener('click', renderInteractiveHearts);
+    if (closeGameModalBtn) closeGameModalBtn.addEventListener('click', () => { if (gameModalOverlay) gameModalOverlay.classList.remove('active'); });
+    if (closeGameDoneBtn) closeGameDoneBtn.addEventListener('click', () => { if (gameModalOverlay) gameModalOverlay.classList.remove('active'); });
+    if (resetGameSimBtn) resetGameSimBtn.addEventListener('click', renderInteractiveHearts);
 
     // ----------------------------------------------------------------------
-    // PRE-ORDER & INSTANT UPI PAYMENT & EMAIL RECEIPT MODAL
+    // PRE-ORDER & INSTANT UPI PAYMENT MODAL
     // ----------------------------------------------------------------------
     const orderChannel = window.BroadcastChannel ? new BroadcastChannel('cantina_orders_channel') : null;
 
     function generatePreorderPass() {
+        if (!modalQrOutput) return;
         modalQrOutput.innerHTML = '';
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
         const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -536,86 +551,97 @@ document.addEventListener('DOMContentLoaded', () => {
             modalQrOutput.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(upiUri)}" alt="UPI Payment QR">`;
         }
 
-        modalPassDetails.innerHTML = `
-            <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Ticket ID: ${orderId}</div>
-            <div>Amount Payable via UPI: <strong style="color: var(--gold-primary); font-size:1.1rem;">₹${totalPrice}</strong></div>
-            ${gameUnlocked ? `<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Lucky Winner #${claimedWinnersCount + 1} of 12! Game Reward Unlocked!</div>` : '<div style="color: var(--text-muted); font-size:0.8rem; margin-top: 0.25rem;">Better Luck Next Time for Break My Heart Game!</div>'}
-            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem;"><i class="fa-solid fa-envelope-circle-check"></i> Email Receipt will be sent to the email provided above.</div>
-        `;
+        if (modalPassDetails) {
+            modalPassDetails.innerHTML = `
+                <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Ticket ID: ${orderId}</div>
+                <div>Amount Payable via UPI: <strong style="color: var(--gold-primary); font-size:1.1rem;">₹${totalPrice}</strong></div>
+                ${gameUnlocked ? `<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Lucky Winner #${claimedWinnersCount + 1} of 12! Game Reward Unlocked!</div>` : '<div style="color: var(--text-muted); font-size:0.8rem; margin-top: 0.25rem;">Better Luck Next Time for Break My Heart Game!</div>'}
+            `;
+        }
 
-        qrModalOverlay.classList.add('active');
+        if (qrModalOverlay) qrModalOverlay.classList.add('active');
     }
 
-    confirmPaymentBtn.addEventListener('click', () => {
-        const name = (custNameInput && custNameInput.value.trim()) || 'Guest Customer';
-        const email = (custEmailInput && custEmailInput.value.trim()) || 'swapnithagowda@gmail.com';
+    if (confirmPaymentBtn) {
+        confirmPaymentBtn.addEventListener('click', () => {
+            const name = (custNameInput && custNameInput.value.trim()) || 'Guest Customer';
+            const email = (custEmailInput && custEmailInput.value.trim()) || 'swapnithagowda@gmail.com';
 
-        const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
-        const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
-        const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const gameUnlocked = totalPrice >= 150 && claimedWinnersCount < MAX_LUCKY_WINNERS;
+            const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
+            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const gameUnlocked = totalPrice >= 150 && claimedWinnersCount < MAX_LUCKY_WINNERS;
 
-        if (gameUnlocked) {
-            claimedWinnersCount++;
-            localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
-        }
+            if (gameUnlocked) {
+                claimedWinnersCount++;
+                localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
+            }
 
-        const orderData = {
-            id: orderId,
-            timestamp: timestamp,
-            customerName: name,
-            customerEmail: email,
-            passType: 'VIP Cantina Pass',
-            items: tray.length > 0 ? [...tray] : [{ id: 'bev-welcome', name: 'Welcome Drink (Complimentary)', price: 0, qty: 1 }],
-            total: totalPrice,
-            gameUnlocked: gameUnlocked,
-            status: 'Pending',
-            isNew: true
-        };
+            const orderData = {
+                id: orderId,
+                timestamp: timestamp,
+                customerName: name,
+                customerEmail: email,
+                passType: 'VIP Cantina Pass',
+                items: tray.length > 0 ? [...tray] : [{ id: 'bev-welcome', name: 'Welcome Drink (Complimentary)', price: 0, qty: 1 }],
+                total: totalPrice,
+                gameUnlocked: gameUnlocked,
+                status: 'Pending',
+                isNew: true
+            };
 
-        try {
-            const existingOrders = JSON.parse(localStorage.getItem('cantina_orders') || '[]');
-            existingOrders.unshift(orderData);
-            localStorage.setItem('cantina_orders', JSON.stringify(existingOrders));
-        } catch (e) {
-            console.error('LocalStorage error:', e);
-        }
+            try {
+                const existingOrders = JSON.parse(localStorage.getItem('cantina_orders') || '[]');
+                existingOrders.unshift(orderData);
+                localStorage.setItem('cantina_orders', JSON.stringify(existingOrders));
+            } catch (e) {
+                console.error('LocalStorage error:', e);
+            }
 
-        fetch('/api/orders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(orderData)
-        }).then(res => res.json()).then(data => {
-            console.log('Order synced to server:', data);
-        }).catch(err => {
-            console.warn('Server offline, fallback to local storage');
+            fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            }).then(res => res.json()).then(data => {
+                console.log('Order synced to server:', data);
+            }).catch(err => {
+                console.warn('Server offline, fallback to local storage');
+            });
+
+            if (orderChannel) {
+                orderChannel.postMessage({ type: 'NEW_ORDER', order: orderData });
+            }
+
+            alert(`🎉 Payment & Order Confirmed!\n\nTicket ID: ${orderId}\nTotal: ₹${totalPrice}\n\nYour order has been sent to the Admin Control Tower!`);
+            if (qrModalOverlay) qrModalOverlay.classList.remove('active');
+            tray = [];
+            updateTrayUI();
+            renderMenu();
         });
+    }
 
-        if (orderChannel) {
-            orderChannel.postMessage({ type: 'NEW_ORDER', order: orderData });
-        }
-
-        alert(`🎉 Payment & Order Confirmed!\n\nTicket ID: ${orderId}\nTotal: ₹${totalPrice}\n\nYour order has been sent to the Admin Control Tower!`);
-        qrModalOverlay.classList.remove('active');
-        tray = [];
-        updateTrayUI();
-        renderMenu();
-    });
-
-    copyUpiBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(UPI_ID).then(() => {
-            copyUpiBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-            setTimeout(() => { copyUpiBtn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy'; }, 2000);
+    if (copyUpiBtn) {
+        copyUpiBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(UPI_ID).then(() => {
+                copyUpiBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                setTimeout(() => { copyUpiBtn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy'; }, 2000);
+            });
         });
-    });
+    }
 
-    generateQrBtn.addEventListener('click', generatePreorderPass);
-    checkoutPreorderBtn.addEventListener('click', () => {
-        closeTrayDrawer();
-        generatePreorderPass();
-    });
+    if (generateQrBtn) generateQrBtn.addEventListener('click', generatePreorderPass);
+    if (checkoutPreorderBtn) {
+        checkoutPreorderBtn.addEventListener('click', () => {
+            closeTrayDrawer();
+            generatePreorderPass();
+        });
+    }
 
-    closeQrModalBtn.addEventListener('click', () => { qrModalOverlay.classList.remove('active'); });
+    if (closeQrModalBtn) {
+        closeQrModalBtn.addEventListener('click', () => {
+            if (qrModalOverlay) qrModalOverlay.classList.remove('active');
+        });
+    }
 
     // Filter Listeners
     categoryTabs.forEach(tab => {
