@@ -39,7 +39,6 @@ def send_email_receipt(order):
     order_id = order.get('id') or "#GC-0000"
     total_price = order.get('total', 0)
     items_list = order.get('items', [])
-    game_unlocked = order.get('gameUnlocked', False)
 
     subject = f"The Grey Cantina Boarding Pass & Receipt ({order_id})"
     
@@ -64,8 +63,6 @@ def send_email_receipt(order):
             </ul>
             
             <p style="font-size: 18px; font-weight: bold; color: #f5a623;">Total Paid: Rs.{total_price}</p>
-            
-            {"<div style='background: #2a9d8f; color: #fff; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center;'>SURPRISE GAME UNLOCK REWARD QUALIFIED!</div>" if game_unlocked else ""}
             
             <hr style="border-color: #333; margin-top: 20px;" />
             <p style="font-size: 12px; color: #aaa; text-align: center;">Show this email at The Grey Cantina counter to collect your feast!</p>

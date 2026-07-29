@@ -200,20 +200,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    const gamePrizes = [
-        { title: "🎁 Free Dessert Voucher!", desc: "Lucky Winner #1: You won a complimentary Flan-tastic Ginnu or Arroz Con Leche!" },
-        { title: "🍹 Welcome Drink Refill!", desc: "Lucky Winner #2: Enjoy a second round of Mango meets Mirchi on us!" },
-        { title: "🌮 Free Nacho Guac Portion!", desc: "Lucky Winner #3: Bonus side of crispy tortilla chips & fresh guacamole!" },
-        { title: "🎟️ VIP Cantina Boarding Upgrade!", desc: "Lucky Winner #4: Priority seating & chef's special table treat at venue!" },
-        { title: "🌶️ Mexican Spice Goodie Bag!", desc: "Lucky Winner #5: Exclusive spice blend sample to take home!" }
-    ];
-
     // State Variables
     let currentCategory = 'all';
     let currentDiet = 'all';
     let tray = [];
-    let claimedWinnersCount = parseInt(localStorage.getItem('cantina_winners_count') || '0', 10);
-    const MAX_LUCKY_WINNERS = 12;
 
     const UPI_ID = '8792404157@ybl';
 
@@ -235,9 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const emptyTrayMsg = document.getElementById('emptyTrayMsg');
     const trayTotalAmount = document.getElementById('trayTotalAmount');
     const trayCountBadge = document.getElementById('trayCountBadge');
-    const progressBarFill = document.getElementById('progressBarFill');
-    const progressStatusText = document.getElementById('progressStatusText');
-    const progressTip = document.getElementById('progressTip');
     const checkoutPreorderBtn = document.getElementById('checkoutPreorderBtn');
 
     const qrModalOverlay = document.getElementById('qrModalOverlay');
@@ -251,17 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const gpayDeepLink = document.getElementById('gpayDeepLink');
     const copyUpiBtn = document.getElementById('copyUpiBtn');
     const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
-
-    // Game Simulator Modal Elements (Optional on customer page)
-    const playGameSimBtn = document.getElementById('playGameSimBtn');
-    const gameModalOverlay = document.getElementById('gameModalOverlay');
-    const closeGameModalBtn = document.getElementById('closeGameModalBtn');
-    const heartsGrid = document.getElementById('heartsGrid');
-    const gameResultBox = document.getElementById('gameResultBox');
-    const prizeTitle = document.getElementById('prizeTitle');
-    const prizeDesc = document.getElementById('prizeDesc');
-    const resetGameSimBtn = document.getElementById('resetGameSimBtn');
-    const closeGameDoneBtn = document.getElementById('closeGameDoneBtn');
 
     // ----------------------------------------------------------------------
     // RENDER FUNCTIONS
@@ -416,23 +392,6 @@ document.addEventListener('DOMContentLoaded', () => {
         trayCountBadge.textContent = totalItemsCount;
         trayTotalAmount.textContent = `₹${totalPrice}`;
 
-        const goal = 150;
-        const percent = Math.min(100, Math.round((totalPrice / goal) * 100));
-        if (progressBarFill) progressBarFill.style.width = `${percent}%`;
-        if (progressStatusText) progressStatusText.textContent = `₹${totalPrice} / ₹${goal}`;
-
-        if (progressTip) {
-            if (totalPrice >= goal) {
-                if (claimedWinnersCount < MAX_LUCKY_WINNERS) {
-                    progressTip.innerHTML = `<span style="color: var(--veg-color); font-weight: bold;"><i class="fa-solid fa-circle-check"></i> You are Lucky Winner #${claimedWinnersCount + 1} of 12! Game Pass Unlocked!</span>`;
-                } else {
-                    progressTip.innerHTML = '<span style="color: var(--gold-primary); font-weight: bold;"><i class="fa-solid fa-heart-crack"></i> 12 Lucky Winners Claimed! Better Luck Next Time!</span>';
-                }
-            } else {
-                progressTip.textContent = `Add ₹${goal - totalPrice} more to enter 12 Lucky Winners game!`;
-            }
-        }
-
         if (tray.length === 0) {
             if (emptyTrayMsg) emptyTrayMsg.style.display = 'block';
             if (trayItemsList) trayItemsList.innerHTML = '';
@@ -471,56 +430,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (trayOverlay) trayOverlay.addEventListener('click', closeTrayDrawer);
 
     // ----------------------------------------------------------------------
-    // BREAK MY HEART MINI-GAME SIMULATOR (SAFE NULL CHECKS)
-    // ----------------------------------------------------------------------
-    function renderInteractiveHearts() {
-        if (!heartsGrid) return;
-        heartsGrid.innerHTML = '';
-        if (gameResultBox) gameResultBox.style.display = 'none';
-
-        for (let i = 1; i <= 12; i++) {
-            const heartBtn = document.createElement('button');
-            heartBtn.className = 'glass-heart-btn';
-            heartBtn.innerHTML = '<i class="fa-solid fa-heart"></i>';
-            heartBtn.setAttribute('title', 'Click to smash heart!');
-
-            heartBtn.addEventListener('click', () => {
-                if (heartBtn.classList.contains('smashed')) return;
-
-                heartBtn.classList.add('smashed');
-                heartBtn.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
-
-                if (claimedWinnersCount < MAX_LUCKY_WINNERS) {
-                    claimedWinnersCount++;
-                    localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
-
-                    const randomPrize = gamePrizes[Math.floor(Math.random() * gamePrizes.length)];
-                    if (prizeTitle) prizeTitle.innerHTML = `<span style="color: var(--gold-primary);">Lucky Winner #${claimedWinnersCount} of 12! 🎉</span><br>${randomPrize.title}`;
-                    if (prizeDesc) prizeDesc.textContent = randomPrize.desc;
-                } else {
-                    if (prizeTitle) prizeTitle.innerHTML = '<span style="color: var(--mexican-red);">Better Luck Next Time! 🍀</span>';
-                    if (prizeDesc) prizeDesc.textContent = 'All 12 lucky surprise chits have been claimed for today!';
-                }
-                if (gameResultBox) gameResultBox.style.display = 'block';
-                updateTrayUI();
-            });
-
-            heartsGrid.appendChild(heartBtn);
-        }
-    }
-
-    if (playGameSimBtn) {
-        playGameSimBtn.addEventListener('click', () => {
-            renderInteractiveHearts();
-            if (gameModalOverlay) gameModalOverlay.classList.add('active');
-        });
-    }
-
-    if (closeGameModalBtn) closeGameModalBtn.addEventListener('click', () => { if (gameModalOverlay) gameModalOverlay.classList.remove('active'); });
-    if (closeGameDoneBtn) closeGameDoneBtn.addEventListener('click', () => { if (gameModalOverlay) gameModalOverlay.classList.remove('active'); });
-    if (resetGameSimBtn) resetGameSimBtn.addEventListener('click', renderInteractiveHearts);
-
-    // ----------------------------------------------------------------------
     // PRE-ORDER & INSTANT UPI PAYMENT MODAL
     // ----------------------------------------------------------------------
     const orderChannel = window.BroadcastChannel ? new BroadcastChannel('cantina_orders_channel') : null;
@@ -530,7 +439,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modalQrOutput.innerHTML = '';
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
         const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
-        const gameUnlocked = totalPrice >= 150 && claimedWinnersCount < MAX_LUCKY_WINNERS;
 
         const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('PreOrder ' + orderId)}`;
 
@@ -555,7 +463,6 @@ document.addEventListener('DOMContentLoaded', () => {
             modalPassDetails.innerHTML = `
                 <div style="font-weight: 800; margin-bottom: 0.25rem;">Flight Ticket ID: ${orderId}</div>
                 <div>Amount Payable via UPI: <strong style="color: var(--gold-primary); font-size:1.1rem;">₹${totalPrice}</strong></div>
-                ${gameUnlocked ? `<div style="color: #2a9d8f; font-weight: bold; margin-top: 0.25rem;"><i class="fa-solid fa-gift"></i> Lucky Winner #${claimedWinnersCount + 1} of 12! Game Reward Unlocked!</div>` : '<div style="color: var(--text-muted); font-size:0.8rem; margin-top: 0.25rem;">Better Luck Next Time for Break My Heart Game!</div>'}
             `;
         }
 
@@ -570,12 +477,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
             const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
             const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const gameUnlocked = totalPrice >= 150 && claimedWinnersCount < MAX_LUCKY_WINNERS;
-
-            if (gameUnlocked) {
-                claimedWinnersCount++;
-                localStorage.setItem('cantina_winners_count', claimedWinnersCount.toString());
-            }
 
             const orderData = {
                 id: orderId,
@@ -585,7 +486,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 passType: 'VIP Cantina Pass',
                 items: tray.length > 0 ? [...tray] : [{ id: 'bev-welcome', name: 'Welcome Drink (Complimentary)', price: 0, qty: 1 }],
                 total: totalPrice,
-                gameUnlocked: gameUnlocked,
                 status: 'Pending',
                 isNew: true
             };

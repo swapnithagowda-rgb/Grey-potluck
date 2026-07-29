@@ -11,6 +11,8 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <!-- QRCode JS Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         .admin-nav-bar {
             background: rgba(15, 17, 23, 0.98);
@@ -95,7 +97,6 @@
         .icon-revenue { background: rgba(245, 166, 35, 0.18); color: var(--gold-primary); }
         .icon-orders { background: rgba(0, 180, 216, 0.18); color: var(--agave-teal); }
         .icon-pending { background: rgba(230, 57, 70, 0.18); color: var(--mexican-red); }
-        .icon-games { background: rgba(46, 196, 182, 0.18); color: var(--veg-color); }
 
         .stat-info h3 {
             font-size: 0.85rem;
@@ -250,18 +251,6 @@
             border-radius: var(--radius-sm);
         }
 
-        .game-unlocked-banner {
-            background: linear-gradient(90deg, rgba(46, 196, 182, 0.2), rgba(0, 180, 216, 0.1));
-            border: 1px solid var(--veg-color);
-            color: var(--veg-color);
-            padding: 0.4rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.78rem;
-            font-weight: 800;
-            text-align: center;
-            margin-bottom: 0.75rem;
-        }
-
         .no-orders-box {
             text-align: center;
             padding: 4rem 1rem;
@@ -276,56 +265,6 @@
             font-size: 3.5rem;
             margin-bottom: 1rem;
             opacity: 0.4;
-        }
-
-        /* ADMIN GAME CONTROL PANEL */
-        .admin-game-panel {
-            background: linear-gradient(145deg, rgba(28, 14, 20, 0.98), rgba(15, 17, 24, 0.99));
-            border: 2px solid var(--mexican-red);
-            border-radius: var(--radius-lg);
-            padding: 1.85rem;
-            margin: 2.5rem 0;
-            box-shadow: 0 0 35px rgba(230, 57, 70, 0.3);
-        }
-        
-        .game-panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
-        }
-
-        .game-panel-title {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .game-panel-title i {
-            font-size: 2rem;
-            color: var(--mexican-red);
-        }
-
-        .game-panel-title h2 {
-            font-family: var(--font-heading);
-            font-size: 1.45rem;
-            color: var(--gold-primary);
-        }
-
-        .admin-game-layout {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .admin-poster-img {
-            width: 100%;
-            border-radius: var(--radius-md);
-            border: 2px solid var(--gold-primary);
-            box-shadow: var(--shadow-glow);
         }
     </style>
 </head>
@@ -346,9 +285,6 @@
                 <div class="live-status-pill">
                     <span class="pulse-dot"></span> LIVE LISTENING
                 </div>
-                <button id="resetGameWinnersBtn" class="btn btn-outline btn-sm" style="border-color: var(--mexican-red); color: var(--mexican-red);" title="Reset 12 Lucky Winners Counter">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Game Winners (<span id="adminWinnersCount">0</span> / 12)
-                </button>
                 <a href="index.html" class="btn btn-outline btn-sm">
                     <i class="fa-solid fa-arrow-left"></i> Customer Menu View
                 </a>
@@ -384,59 +320,20 @@
                     <div class="stat-value" id="statPendingCount">0</div>
                 </div>
             </div>
-
-            <div class="stat-card">
-                <div class="stat-icon icon-games"><i class="fa-solid fa-trophy"></i></div>
-                <div class="stat-info">
-                    <h3>12 Winners Claimed</h3>
-                    <div class="stat-value" id="statGamesCount">0</div>
-                </div>
-            </div>
         </section>
 
-        <!-- ADMIN EXCLUSIVE: BREAK MY HEART GAME CONTROL PANEL -->
-        <section class="admin-game-panel">
-            <div class="game-panel-header">
-                <div class="game-panel-title">
-                    <i class="fa-solid fa-heart-crack"></i>
-                    <div>
-                        <h2>"BREAK MY HEART" VENUE GAME CONTROL PANEL</h2>
-                        <span style="font-size: 0.82rem; color: var(--text-muted);">Smash hearts for qualifying customers at venue counter (Limit: 12 Winners)</span>
-                    </div>
-                </div>
-                <button class="btn btn-outline btn-sm" id="adminResetHeartsBtn" style="border-color: var(--mexican-red); color: var(--mexican-red);">
-                    <i class="fa-solid fa-rotate-left"></i> Reset All Hearts & Winners
-                </button>
-            </div>
+        <!-- Admin Navigation Workspace Tabs -->
+        <div class="admin-tab-bar" style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">
+            <button class="admin-tab-btn active" data-tab="live-orders" style="background: none; border: none; color: var(--gold-primary); font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; cursor: pointer; padding: 0.5rem 1rem; border-bottom: 3px solid var(--gold-primary); transition: all 0.2s ease;">
+                <i class="fa-solid fa-list-check"></i> Live Control Tower
+            </button>
+            <button class="admin-tab-btn" data-tab="qr-generator" style="background: none; border: none; color: var(--text-muted); font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; cursor: pointer; padding: 0.5rem 1rem; border-bottom: 3px solid transparent; transition: all 0.2s ease;">
+                <i class="fa-solid fa-qrcode"></i> On-Spot Food QR Setup
+            </button>
+        </div>
 
-            <div class="admin-game-layout">
-                <div>
-                    <img src="assets/game_poster.jpg" alt="Break My Heart Poster" class="admin-poster-img">
-                </div>
-
-                <div>
-                    <h3 style="font-family: var(--font-heading); color: var(--gold-primary); margin-bottom: 0.5rem;">
-                        Smash Hearts for Counter Customers
-                    </h3>
-                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">
-                        Click any glass heart below when a customer with ₹150+ order arrives at counter to reveal their prize chit:
-                    </p>
-
-                    <div class="hearts-interactive-grid" id="heartsGrid">
-                        <!-- 12 Smashable glass hearts generated via JS -->
-                    </div>
-
-                    <div class="game-result-box" id="gameResultBox" style="display: none;">
-                        <i class="fa-solid fa-gift prize-icon"></i>
-                        <h4 id="prizeTitle">Surprise Unlocked!</h4>
-                        <p id="prizeDesc">You won a Special Gift Chit!</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Live Orders Feed Section -->
-        <section class="orders-feed-section">
+        <!-- Tab 1: Live Orders Feed Section -->
+        <section class="admin-tab-content active" id="tab-live-orders">
             <div class="orders-section-header">
                 <h2 style="font-family: var(--font-heading); color: #fff; font-size: 1.35rem;">
                     <i class="fa-solid fa-bell" style="color: var(--gold-primary);"></i> Live Order Feed
@@ -458,6 +355,96 @@
 
             <!-- Orders Cards Grid -->
             <div class="orders-grid" id="ordersGrid"></div>
+        </section>
+
+        <!-- Tab 2: On-Spot Food Ordering QR Setup & Standee Printing -->
+        <section class="admin-tab-content" id="tab-qr-generator" style="display: none;">
+            <div class="qr-generator-grid" style="display: grid; grid-template-columns: 1fr 380px; gap: 2rem; align-items: start;">
+                <!-- Left Control Panel Card -->
+                <div class="qr-control-card" style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 1.85rem;">
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--border-glass);">
+                        <h3 style="font-family: var(--font-heading); color: var(--gold-primary); font-size: 1.25rem; margin-bottom: 0.35rem;">
+                            <i class="fa-solid fa-sliders"></i> On-Spot Food Ordering QR Setup
+                        </h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted);">Generate custom QR codes for venue counter standees, entrance banners, or pickup tables.</p>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                        <div class="form-group">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 0.4rem;">
+                                <i class="fa-solid fa-store"></i> Display Location / Purpose
+                            </label>
+                            <select id="qrTableSelect" class="cantina-input" style="width: 100%;">
+                                <option value="Food Counter Standee">Food Counter Standee</option>
+                                <option value="Event Entrance Banner">Event Entrance Banner</option>
+                                <option value="Takeaway Pickup Station">Takeaway Pickup Station</option>
+                                <option value="VIP Lounge Table">VIP Lounge Table</option>
+                                <option value="CUSTOM">-- Custom Location / Title --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customTableInputGroup" style="display: none;">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 0.4rem;">
+                                <i class="fa-solid fa-pen"></i> Custom Title / Location Name
+                            </label>
+                            <input type="text" id="customTableNameInput" placeholder="e.g. Main Hall Kiosk" class="cantina-input" style="width: 100%;">
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 0.4rem;">
+                                <i class="fa-solid fa-link"></i> Customer Menu URL
+                            </label>
+                            <input type="text" id="qrBaseUrlInput" class="cantina-input" style="width: 100%;" placeholder="http://...">
+                            <small style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 0.3rem;">Defaults to current customer index.html URL.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 0.4rem;">
+                                <i class="fa-solid fa-qrcode"></i> Target QR Code URL
+                            </label>
+                            <input type="text" id="generatedUrlOutput" class="cantina-input" readonly style="width: 100%; background: rgba(0,0,0,0.5); color: var(--gold-primary); font-size: 0.82rem;">
+                        </div>
+
+                        <div style="display: flex; gap: 0.85rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-primary" id="downloadQRBtn">
+                                <i class="fa-solid fa-download"></i> Download QR Image (PNG)
+                            </button>
+                            <button class="btn btn-gold" id="printStandeeBtn">
+                                <i class="fa-solid fa-print"></i> Print On-Spot Counter Poster
+                            </button>
+                            <button class="btn btn-outline" id="copyQRLinkBtn">
+                                <i class="fa-solid fa-copy"></i> Copy Order Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Preview Card -->
+                <div class="qr-preview-card" style="background: #0f1117; border: 2px solid var(--gold-primary); border-radius: var(--radius-lg); padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-glow);">
+                    <div class="standee-preview-container" id="standeePreview">
+                        <div style="font-size: 0.72rem; letter-spacing: 2px; color: var(--mexican-red); font-weight: 800; text-transform: uppercase;">FLIGHT GC-2026 • THE GREY CANTINA</div>
+                        <h2 style="font-family: var(--font-heading); color: var(--gold-primary); font-size: 1.6rem; margin: 0.25rem 0 0.15rem 0; letter-spacing: 1px;">ON-SPOT FOOD ORDER</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem; font-style: italic;">"Connecting cultures, one delicious journey at a time"</p>
+
+                        <div id="standeeTableBadge" style="background: var(--mexican-red); color: #fff; font-family: var(--font-heading); font-weight: 800; font-size: 0.95rem; padding: 0.4rem 1.2rem; border-radius: var(--radius-full); display: inline-block; margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 1px;">
+                            FOOD COUNTER STANDEE
+                        </div>
+
+                        <div style="background: #fff; padding: 1.1rem; border-radius: var(--radius-md); display: inline-block; margin-bottom: 1.25rem; box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
+                            <div id="qrCodeContainer" style="display: flex; justify-content: center; align-items: center; width: 180px; height: 180px;"></div>
+                        </div>
+
+                        <div>
+                            <p style="font-family: var(--font-heading); font-size: 1.05rem; color: var(--gold-primary); font-weight: 800; margin: 0 0 0.35rem 0;">
+                                <i class="fa-solid fa-mobile-screen-button"></i> SCAN TO ORDER FOOD ON-SPOT
+                            </p>
+                            <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.4; margin: 0;">
+                                Point your camera &rarr; Choose dishes & pay via UPI &rarr; Collect at counter
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
