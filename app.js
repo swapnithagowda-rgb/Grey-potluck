@@ -230,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const qrModalOverlay = document.getElementById('qrModalOverlay');
     const closeQrModalBtn = document.getElementById('closeQrModalBtn');
     const modalQrOutput = document.getElementById('modalQrOutput');
-    const preorderQrCanvas = document.getElementById('preorderQrCanvas');
     const modalPassDetails = document.getElementById('modalPassDetails');
     const generateQrBtn = document.getElementById('generateQrBtn');
 
@@ -384,26 +383,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderMenu();
     };
 
-    function renderPreorderBannerQR() {
-        if (!preorderQrCanvas) return;
-        preorderQrCanvas.innerHTML = '';
-        const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
-        const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('Cantina Order')}`;
-
-        if (window.QRCode) {
-            new QRCode(preorderQrCanvas, {
-                text: upiUri,
-                width: 150,
-                height: 150,
-                colorDark: "#0f1117",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-        } else {
-            preorderQrCanvas.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(upiUri)}" alt="UPI QR">`;
-        }
-    }
-
     function updateTrayUI() {
         if (!trayCountBadge || !trayTotalAmount) return;
 
@@ -412,7 +391,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         trayCountBadge.textContent = totalItemsCount;
         trayTotalAmount.textContent = `₹${totalPrice}`;
-        renderPreorderBannerQR();
 
         if (tray.length === 0) {
             if (emptyTrayMsg) emptyTrayMsg.style.display = 'block';
@@ -589,5 +567,4 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial Execution
     renderMenu();
     updateTrayUI();
-    renderPreorderBannerQR();
 });
