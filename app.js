@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!preorderQrCanvas) return;
         preorderQrCanvas.innerHTML = '';
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
-        const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('PreOrder Pay')}`;
+        const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('Cantina Order')}`;
 
         if (window.QRCode) {
             new QRCode(preorderQrCanvas, {
@@ -462,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalPrice = tray.reduce((sum, i) => sum + (i.price * i.qty), 0);
         const orderId = `#GC-${Math.floor(1000 + Math.random() * 9000)}`;
 
-        const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('PreOrder ' + orderId)}`;
+        const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The+Grey+Cantina&am=${totalPrice || 49}&cu=INR&tn=${encodeURIComponent('Cantina Order ' + orderId)}`;
 
         if (gpayDeepLink) {
             gpayDeepLink.setAttribute('href', upiUri);
